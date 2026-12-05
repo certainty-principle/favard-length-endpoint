@@ -1,0 +1,2220 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stopped subtrees and logarithmic estimates for Favard length}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{0.2em}
+\allowdisplaybreaks
+\newcommand{\Fav}{\operatorname{Fav}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\setlength{\emergencystretch}{1.6em}
+\title[Stopped subtrees and Favard length]{Stopped subtrees and logarithmic estimates for the Favard length of the four-corner Cantor set}
+\date{November 30, 2026. Working proof for independent verification}
+\begin{document}
+
+
+\begin{abstract}
+We study the interaction between the spatial stopping argument and positive Fourier tests for the four-corner Cantor set. We present a working proof of an upper bound $N^{-1}\log^{26}(2+N)$ for the Favard length of the generation-$N$ approximation. The test uses weakened cosine masks and a simultaneous estimate for their partial quotients with the descendant Fourier product. At each first crossing of the multiplicity threshold, we retain the whole signed difference between the descendants and the uniform hull. Its common Fourier factors cancel before the stopping depths are summed. Centered branch tests and retained surplus across successive gap blocks reduce the selection losses. A common-generation completion sums all active stopping depths before their interaction is estimated. Retained surplus sums the remaining gap depths geometrically. The signed differences have quadratic cancellation beyond the test bandwidth. The proof includes depth-uniform angular estimates, the spatial comparison, an explicit parameter ledger and a review of the related literature. The asserted endpoint estimate remains a proposed result requiring mathematical verification.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+
+\section{Introduction}
+We study the average length of the projections of the four-corner Cantor set at a finite stage of its construction. We use a normalization that makes the Fourier products especially simple. Set
+\[
+ C_0=[0,1/3],\qquad C_{r+1}=\frac{C_r+\{0,1\}}4,
+ \qquad \mathcal K_r=C_r\times C_r.
+\]
+Thus $\mathcal K_r$ consists of $4^r$ squares, each of side length $4^{-r}/3$. Dilation by three gives the usual middle-half normalization. For a compact planar set $A$, its Favard length is
+\[
+ \Fav(A)=\frac1\pi\int_0^\pi |\operatorname{proj}_\theta A|\,d\theta.
+\]
+Here $|\cdot|$ denotes one-dimensional Lebesgue measure and $\operatorname{proj}_\theta$ is orthogonal projection onto the line of angle $\theta$.
+
+It will be convenient to work with slopes. For $0\le t\le1$, put
+\[
+ S_r(t)=C_r+tC_r,\qquad L_r(t)=|S_r(t)|.
+\]
+When $t=\tan\theta$, orthogonal projection length is $(1+t^2)^{-1/2}L_r(t)$ and $d\theta=dt/(1+t^2)$. Symmetries therefore give
+\begin{equation}\label{eq:favchart}
+ \Fav(\mathcal K_r)\asymp \int_0^1 L_r(t)\,dt.
+\end{equation}
+The generation $r$ is logarithmic in the geometric resolution. All powers and logarithms below refer to the generation.
+
+Fix the slope interval $J=[1/4,1]$. For a sufficiently large absolute constant $C_{\rm pr}$, define
+\begin{equation}\label{eq:badset}
+ E_{N,K}=\{t\in J:L_N(t)>C_{\rm pr}/K\}.
+\end{equation}
+The constant $C_{\rm pr}$ is fixed after the spatial maximal-function estimate. We write $e(x)=\exp(2\pi i x)$, and use natural logarithms unless another base is displayed. The notation $A\lesssim B$ means $A\le CB$ for an absolute constant. Dependence on a fixed parameter is indicated by a subscript.
+
+\begin{theorem}[Working logarithmic estimate]\label{th:log}
+The argument developed below gives the proposed estimate
+\begin{equation}\label{eq:mainlog}
+ \Fav(\mathcal K_N)\lesssim \frac{\log^{26}(2+N)}{N}.
+\end{equation}
+In particular, for every $\varepsilon>0$ it gives
+\begin{equation}\label{eq:mainepsilon}
+ \Fav(\mathcal K_N)\lesssim_\varepsilon N^{-1+\varepsilon}.
+\end{equation}
+\end{theorem}
+
+The integer power $26$ follows from the explicit logarithmic ledger below. Our purpose is to make the dependence of every estimate explicit enough to support a definite logarithmic bound. This manuscript remains a working proof for mathematical verification. The new angular estimate, simultaneous frequency selection and summation of the stopped descendants are proved below and are the parts on which the proposed conclusion depends.
+
+For comparison, the lower bound of Bateman and Volberg is
+\[
+ \Fav(\mathcal K_N)\gtrsim \frac{\log N}{N}.
+\]
+Consequently at least one logarithm is necessary. Estimate \eqref{eq:mainlog}, if verified, would determine the limiting power of $N$ while leaving a substantial question about the logarithmic factor.
+
+
+\subsection{Previous estimates and the endpoint question}
+A compact set of finite one-dimensional Hausdorff measure is purely unrectifiable precisely when almost all of its orthogonal projections have zero length. This is the Besicovitch--Federer projection theorem, for which we refer to \cite[Chapter~18]{mattila95}. The four-corner Cantor set is a basic self-similar example. Its finite approximations therefore have Favard length tending to zero, but the qualitative theorem gives no rate. Throughout this discussion $N$ is the generation, so the corresponding geometric resolution is $4^{-N}$.
+
+Mattila's capacity estimate supplies a lower bound of order $N^{-1}$ for this construction \cite{mattila90}. Peres and Solomyak obtained the first explicit deterministic upper bound
+\[
+ \Fav(\mathcal K_N)\le C\exp(-c\log_*N),
+\]
+where $\log_*N$ counts the iterations of the logarithm needed to reach a bounded number \cite[Theorem~1.1]{ps}. They also studied a random analogue for which the expected Favard length has order $N^{-1}$. Tao developed a quantitative projection theorem using multiscale geometric analysis, with applications beyond the self-similar setting \cite{tao}. These results established quantitative versions of the projection theorem under different geometric hypotheses.
+
+Nazarov, Peres and Volberg proved the first power upper bound for the four-corner set. Their theorem gives
+\[
+ \Fav(\mathcal K_N)\le C_\eta N^{-1/6+\eta},\qquad\eta>0,
+\]
+by combining a Fourier estimate for the projected counting functions with a self-similar multiplicity argument \cite[Theorem~1]{npv}. They explain that their exponent can be improved slightly within the method, while improvement beyond $1/4$ requires additional ideas. On the lower-bound side, Bateman and Volberg proved
+\[
+ \Fav(\mathcal K_N)\ge c\frac{\log N}{N}
+\]
+\cite[Theorem~1]{bv}. Their proof exploits the projected grid available at a special direction, estimates pairs on separated angular ranges, and adds the contributions of order $\log N$ such ranges. This logarithm is a geometric constraint on any proposed upper estimate.
+
+Marshall's revised preprint improves the symbolic propagation step and, together with the original NPV Fourier input, obtains every four-corner exponent below $1/5$ \cite{marshall}. The exponent above $1/3$ in that paper concerns different rational product sets with zero-free coordinate masks. A separate public Lean development by Lin reports the bound $\Fav(\mathcal K_N)\lesssim N^{-156307/625000}$ \cite{lin}. We record this as a reported formal development. The public explanatory account fixes a code revision and states that its underlying mathematical source note is absent from the repository. The arguments in the present manuscript do not use that development as an input.
+
+\subsection{Tiling, arithmetic masks, and positive Fourier tests}
+The four-corner argument has an exact trigonometric identity that is special to its digit structure. \L{}aba and Zhai extended power decay to product Cantor sets for which the limiting set has a positive-length projection in at least one direction \cite{lz}. Their proof uses the structure of that projection as a translational tile to obtain generating-function identities for finite stages, which replace the special four-corner identity. The tiling input comes from Kenyon's work on projections of the one-dimensional Sierpi\'nski gasket and the work of Lagarias and Wang \cite{kenyon,lw}. The latter establishes periodicity and rational structure for tilings by bounded closed regions of positive finite measure with negligible boundary, and expresses their structure using complementing sets in finite cyclic groups. This is the relevant scope of the tiling theorem here.
+
+Bond and Volberg obtained power decay for the one-dimensional Sierpi\'nski gasket and a bound $\exp(-c\sqrt{\log N})$ for the class generated by homotheties of a disk into disjoint subdisks \cite{bvgasket,bvgeneral}. Bond, \L{}aba and Volberg developed a further arithmetic approach for rational product Cantor sets \cite{blv}. Their Theorem~1.2 gives $N^{-c/\log\log N}$ when the two digit sets each have cardinality at most six. For digit sets satisfying the cardinality assumptions of Theorem~1.2 or the cyclotomic assumptions of Theorem~1.6, their Theorem~1.7 gives a power bound when every unit-circle zero of both mask polynomials is a root of unity. The method distinguishes separated zeros from zeros that accumulate under dilation. Cyclotomic factorization determines which families of zeros can be avoided by sets of sufficiently large measure.
+
+The positive Fourier test used in that method is a form of Salem's argument. If $h=u*\widetilde u$, with $u\ge0$ and $\widetilde u(x)=u(-x)$, then $h\ge0$ and $\widehat h=|\widehat u|^2\ge0$. Consequently, for a positive exponential sum $P(x)=\sum_\alpha c_\alpha e(\alpha x)$,
+\[
+ \int h(x)|P(x)|^2\,dx
+ =\sum_{\alpha,\beta}c_\alpha c_\beta
+       \widehat h(\beta-\alpha)
+ \ge \widehat h(0)\sum_\alpha c_\alpha^2.
+\]
+Taking $u=\ind_\Gamma$ places the test on $\Gamma-\Gamma$. Bond, \L{}aba and Volberg use this difference-set structure to keep the low-frequency factors large while preserving the positive diagonal \cite[Sections~1 and~3]{blv}. \L{}aba's survey explains this interplay between the Fourier and number-theoretic parts of the argument \cite{labasurvey}.
+
+\L{}aba and Marshall extend the arithmetic analysis through bounds for vanishing sums of roots of unity \cite{lm}. Their Theorem~1.8 raises the uniform cardinality cutoff from six to ten. Their Theorem~1.7 also handles families whose relevant cyclotomic indices involve at most two prime divisors each. These inputs illustrate why an identity at a tiling direction, a lower bound for a Riesz product, and the size of a usable positive test must be tracked together. Kong and Sun give a precise classification of totally self-similar projections of four-corner sets, including families with exact overlaps \cite{ks}. We use their geometric setting for the explicit example in Section~\ref{sec:example}, where the finite-stage multiplicities are calculated directly.
+
+\subsection{Related projection problems and the role of the new estimates}
+The same questions appear for radial and nonlinear projections. Bond, \L{}aba and Zahl derive quantitative visibility estimates for unrectifiable self-similar sets \cite{blz}. Cladek, Davey and Taylor obtain upper and lower bounds for the Favard curve length of the four-corner approximations \cite{cdt}. Bongers and Taylor develop estimates for transversal nonlinear families, including radial projections and Favard surface length \cite{bt}. These results give contexts in which a stronger quantitative linear projection estimate can be relevant. Their transfer to a particular nonlinear problem requires its own hypotheses and scale comparison.
+
+Random models provide a further comparison. Chang, Shmerkin and Suomala prove sharp almost-sure asymptotics for broad classes of random Cantor sets \cite{css}. For nondegenerate Ahlfors-regular uniform-grid models they obtain a finite positive limit of $N\Fav(S_N)$. Their paper also treats degenerate models with column alignment, for which a logarithmic enhancement persists. Thus the distinction between $N^{-1}$ and $(\log N)/N$ reflects the alignment geometry as well as randomness.
+
+The present proposed argument combines positive Fourier tests with a spatial stopping construction. The classical tools used below include Fourier inversion, Plancherel and Schwartz kernels \cite[Chapters~5--6]{steinFourier}, the weak and strong maximal inequalities \cite[Chapter~I]{stein}, conditional expectation and martingale estimates \cite{williams}, and compactly supported Gevrey cutoffs with subexponential Fourier decay \cite[Chapter~I]{rodino}. We provide the specialized statements and calculations in the proof. The additional claims requiring verification are the angular comparison uniform in the prefix depth, the matched partial-product selection, and the summation of the full descendant contributions at the stopping times. The earlier results cited above do not supply the asserted near-endpoint estimate directly.
+
+
+\section*{A detailed sketch of the argument}
+This section describes the proof in the order in which its geometric and Fourier estimates interact. We keep the main quantitative bounds visible, including the powers that enter the final comparison. The discussion also specifies the role of the tiling direction. The assertions below are proved in the subsequent sections and form the proposed proof of Theorem~\ref{th:log}.
+
+\subsection*{The tiling direction and the digit algebra}
+In our normalization, a projected digit is $\epsilon+t\eta$, with $\epsilon,\eta\in\{0,1\}$. At $t=1/2$ these four digits satisfy
+\[
+ 2(\epsilon+\tfrac12\eta)\in\{0,1,2,3\}.
+\]
+They are therefore the complete digit set in base four after dilation by two. The projected generation-$r$ hulls partition $[0,1/2]$ up to endpoints, and
+\[
+ C_r+\tfrac12C_r=[0,1/2],\qquad
+ f_{r,1/2}=2\ind_{[0,1/2]}.
+\]
+This is the elementary tiling structure behind the special four-corner identities. One Fourier manifestation is
+\begin{equation*}
+ \prod_{j=0}^{s-1}\cos(\pi4^jx)\cos(\pi4^jx/2)
+ =\frac{\sin(\pi4^sx/2)}{4^s\sin(\pi x/2)},
+\end{equation*}
+with its continuous interpretation at removable singularities. Taking logarithms makes the gap cost at this slope a sum of two boundary terms and the deterministic term $2s$. This identity is derived again in Section~\ref{sec:remaining}. The classical NPV argument uses a special trigonometric identity, and \L{}aba--Zhai use tiling structure to construct generating-function substitutes for more general digit sets \cite{npv,lz}.
+
+The proof developed here uses the four-corner masks at arbitrary slopes. Its quantitative inputs are the signed base-four coefficient bounds, the conditional distribution of the descendants of a word, and the behavior of the cosine zero under the weak branch laws. The exact identity at $t=1/2$ illustrates the additional information available in a tiling direction. The classification of rational tilings and an identification of $E_{N,K}$ with a union of tiling cones remain outside the deductions made here. In particular, the calculation below should be read as a global angular argument using the digit algebra.
+
+\subsection*{First crossings preserve the full descendants}
+Fix $t\in E_{N,K}$ and write $L=\log(2+N)$. Mark a word the first time its projected hull meets a stack of height $2K$. A block-propagation argument gives
+\[
+ L_N(t)\le C/K+\ell_t(1-p_n(t))^{\lfloor N/n\rfloor},
+ \qquad \ell_t=(1+t)/3,
+\]
+where $p_n(t)$ is the probability of meeting a mark by depth $n$. For
+\[
+ \xi=L^{-1.001},\qquad n\asymp\frac{\xi N}{\log(2+K)},
+\]
+the defining lower bound on $L_N(t)$ implies $p_n(t)\lesssim\xi$. We therefore retain almost all symbolic mass when we remove the terminal descendants of the first marked words.
+
+For the Fourier comparison, replace each removed descendant family by the uniform measure on its own hull. Call the resulting probability density $g_t$. The first-mark parents are still below the multiplicity threshold. Their equal-generation children have only $O(K)$ neighbors at their own spatial scale. A pair count for the resulting prefix-free family gives
+\[
+ \|g_t\|_2^2\lesssim K.
+\]
+If $\nu_r$ denotes the terminal descendant measure of all first marks at depth $r$, minus their uniform hull measures, then
+\begin{equation*}
+ f_{n,t}(x)\,dx=g_t(x)\,dx+\sum_{r=1}^{n}\nu_r.
+\end{equation*}
+Each $\nu_r$ retains the common distribution of every digit following that stopping depth. This information will enter before its Fourier contribution is bounded.
+
+\subsection*{The exact descendant quotient}
+Choose a middle generation $j\in[n/4,n/2]$, put $k=j+q$, and write $T=4^q$. The terminal multiplier after generation $k$ is
+\[
+ \Psi(z)=\widehat f_{n-k,t}(z).
+\]
+For a first mark at depth $r=k+l$, its actual descendants have multiplier $\widehat f_{n-r,t}(4^{-l}z)$. The common factors give the exact identity
+\begin{equation*}
+ \left|\frac{\widehat f_{n-r,t}(4^{-l}z)}{\Psi(z)}\right|
+ =\frac1{A_l(z)A_l(tz)},\qquad
+ A_l(z)=\prod_{i=1}^{l}|\cos(\pi z/4^i)|,
+ \qquad l\ge0.
+\end{equation*}
+Thus a subtree crossing the test generation requires control of exactly $l$ inverse factors. For $l<0$, the quotient has modulus at most one by the same convolution factorization.
+
+The frequency selection will give, simultaneously for all $0\le l\le m$,
+\[
+ Q_{\mathrm{high},l}(z)[A_l(z)A_l(tz)]^{-2}
+ \lesssim4^lS L^{4.003}.
+\]
+On the spatial side, the $O(K)$ neighbor count gives a weighted Fourier row estimate with factor $K4^{-l}p_r(t)$, where $p_r(t)$ is the mass of the first marks at depth $r$. Multiplying these two estimates cancels the scale factors,
+\[
+ (4^lS L^{4.003})\,(K4^{-l}p_r(t))
+ =KS L^{4.003}p_r(t).
+\]
+This cancellation is the main link between the stopping geometry and the partial Fourier product. The proof retains the descendant factors until this multiplication has been made.
+
+\subsection*{A weak positive test with a reduced peak}
+The positive test on one coordinate is built from
+\[
+ w_a(x)=1+(1-a)\cos(2\pi x),\qquad a=L^{-8.001}.
+\]
+Put $S=4^s$, $B=4^m$, and use every position through $m-1$. The active block has
+\[
+ M=m-s=\lceil20L/a\rceil,\qquad
+ Q(x)=\prod_{j=s}^{m-1}w_a(4^jx).
+\]
+The peak of the two-axis product obeys
+\begin{equation*}
+ \frac{Q(0)^2}{B}
+ =4^{-s}(1-a/2)^{2M}
+ \le S^{-1}e^{-20L}.
+\end{equation*}
+It is this small normalized peak that absorbs the central-frequency and exterior-comparison errors even though the bandwidth is very large.
+
+At the same time the weak masks remain close to the canonical mask $w_0=2\cos^2\pi x$ in the branch law relevant to the product. For a small positive regularization $w_\zeta$ of $w_0$, define
+\[
+ Y(x)=\log\frac{w_a(x)}{w_\zeta(x)}.
+\]
+The inverse-branch probabilities are $w_a(x)/4$ over the four solutions of $4x=y$ modulo one. Averaged against any later product law, their relative entropy and the second moment of $Y$ cost $O(a^{5/4})$ per slot. The neighborhood of the cosine zero is responsible for this power. Uniform interval mass bounds of order $r^{1/2}$ give
+\[
+ a\,\nu\{\operatorname{dist}(y,\Z)\lesssim\sqrt a\}
+ \lesssim a^{5/4},
+\]
+and dyadic summation controls the logarithmic tails. Consequently the total active variance is
+\[
+ Ma^{5/4}=O(La^{1/4})=O(L^{-1.00025}),
+\]
+while the peak reduction is governed by $aM\asymp L$. These two different orders allow a substantial peak decrease with a small accumulated likelihood cost.
+
+\subsection*{Angular averaging and the simultaneous selection}
+The canonical prefix can have depth comparable to $N$. The angular estimates must be uniform in that depth. Uniqueness of signed base-four expansions gives the coefficient bounds
+\[
+ \sum_{n\in I}c(n)\lesssim |I|^{1/2},\qquad
+ \sum_{n\in I}c(n)^2\lesssim |I|^A,
+ \qquad A=\log_4(3/2)<1/3.
+\]
+The second estimate supplies a positive saving for the high angular frequencies. Combined with the low-frequency calculation, it yields the transverse replacement error
+\[
+ \frac{C\log(2+S)}S\|F\|_{\mathcal A}
+\]
+when a one-coordinate periodic test $F$ is inserted. This comparison is proved on the full angular chart and then restricted to the measurable set $E$. Its validity on thin slope sets is one of the principal new inputs in the proposed argument.
+
+Apply the comparison to the dyadic squared partial sums of the active likelihood ratios and to the tests for the omitted low slots. Conditional centering creates horizontal spectral gaps, so most high-slot active tests have a much smaller error. Weighted Fourier estimates make the conditional drifts and variances inexpensive as well. The latter have total inverse cost at most $2s+O(1)$ on a set of tilted mass at least $c|E|/L$. A polynomial cosine majorant controls full blocks and each local prefix. The surplus from earlier full blocks is included in the threshold of a later local prefix, yielding a uniform two-axis deficit of only $4.002\log_4L$. Subtracting that lower-prefix bound from the total-gap upper bound gives the simultaneous estimate for all partial products, with the single gap cost $S$ and a factor $L^{4.003}$. The condition ensuring that the angular transfer errors are smaller than the retained mass is
+\begin{equation*}
+ S|E|\ge L^{17.87}.
+\end{equation*}
+The construction of this same selected set is independent of the canonical prefix depth.
+
+\subsection*{The Salem diagonal and the same selected weight}
+Choose the nonnegative even Schwartz function $\omega$ with nonnegative compact Fourier support constructed below, and define
+\[
+ a_B(z)=B^{-1}\omega(z/B),\qquad
+ V_t(z)=a_B(z)Q(z/B)Q(tz/B).
+\]
+Both $V_t$ and $\widehat V_t$ are nonnegative. In a translated spatial window, this preserves the equal-word diagonal in the squared prefix transform. Its translation average has coefficient $c_\chi=\int|\chi|^2$. The exterior-frequency angular upper estimate has exactly the same coefficient and the same main term $\int_E\int V_t$. Subtracting these comparisons shows that the discarded spatial cells carry little of the selected Fourier mass.
+
+The selected test therefore gives a lower bound
+\[
+ M_{\mathrm{all}}(U)\ge c|E|/L.
+\]
+It can be compared with the terminal density on the retained cells. Averaging the grid translation converts their squared windowed Fourier transforms into global transforms at $z+w/T$. A small-shift estimate moves the terminal denominator and weak factors with controlled relative error. The strong prefix is kept at its exact translated frequency. A fixed Gevrey window controls the long shifts, uniformly for the bandwidth $\log B=O(L^{9.001})$ used here.
+
+\subsection*{A common generation and geometric depth sums}
+Write $C_l(z)$ for the complex characteristic function of the first $l$ descendant digit positions, and let $M_{l,M}$ be the characteristic function of the intervening positions. Then $C_M=C_lM_{l,M}$. On the selected set the whole weak active weight is bounded by a constant times its canonical counterpart,
+\[
+ Q_t(z)\le C4^M|C_M(z)|^2.
+\]
+Apply this comparison to the entire positive squared sum over active first-mark depths. The common factors then give
+\[
+ 4^M|C_M|^2\left|\sum_{l=0}^M P_{k+l}/C_l\right|^2
+ =4^M\left|\sum_{l=0}^M P_{k+l}M_{l,M}\right|^2.
+\]
+The expression on the right completes every earlier marked word to one common generation. Expanding it, assign each pair to its later first mark. That mark has an unmarked parent, so at most $CK$ equal-generation hulls can meet it. Prefix freeness makes the completions of different earlier marks disjoint as symbolic words. A radial test with compact nonnegative Fourier support turns this exact hull-intersection count into the Fourier row estimate. The active sum costs only one occurrence factor $M$ and has no factor $S$. The angular hypothesis makes $M\lesssim S$, so this contribution fits the desired terminal estimate.
+
+For the remaining gap depths, retain half of the surplus accumulated in earlier successful blocks. Every low initial gap segment of length $h$ then has two-axis inverse cost at least $(1+\kappa)h-2u-\kappa H$. Subtracting from the total-gap upper bound gives decay $4^{-\kappa(m-l)}$ at gap depth $l$. Weighted Cauchy--Schwarz and reordering the middle generations sum these depths geometrically. The negative uniform-hull terms have faster decay $4^{l-m}$, and the distant signed residuals have quadratic cancellation. Thus the unweighted depth-square loss is removed. The terminal bound is
+\[
+ \mathcal H_{\rm good}(U)\lesssim\frac{KS}{N}L^{6.01}|E|.
+\]
+Here the frozen density contributes the largest power, because $n^{-1}\lesssim L^{2.001}/N$.
+
+\subsection*{The parameter balance and the proposed exponent one}
+The relevant comparison has lower mass $c|E|/L$ and upper mass $C(KS/N)L^{6.01}|E|$. Choose $S$ to be the largest four-power at most
+\[
+ \frac{N}{KL^{7.02}}.
+\]
+The upper mass is then $O(L^{-1.01}|E|)$, which is smaller than the lower mass. The selection is available whenever $S|E|\ge L^{17.87}$. In particular, if
+\[
+ |E_{N,K}|\ge4\frac KN L^{24.89},
+\]
+this condition holds and the two estimates contradict one another for large $N$. Thus
+\[
+ |E_{N,K}|\lesssim\frac KN L^{24.89}
+ \qquad\text{for }2\le K\le N/L^{7.02}.
+\]
+Each dyadic projection-length level costs $O(L^{24.89}/N)$, and there are $O(L)$ levels. Lengths below the last threshold cost $O(L^{7.02}/N)$. Self-similar reduction of the small slopes preserves this order, giving the conservative stated bound $L^{26}/N$.
+
+The decisive power balance is that angular selection requires one reciprocal gap factor $S^{-1}$ and the stopped-subtree comparison costs one factor $S$. Once the factor $4^l$ in the partial inverse product has been matched with the spatial factor $4^{-l}$, those two requirements are compatible at angular measure $K/N$ up to logarithms. This is the mechanism for the proposed limiting power one. The exact tiling identity may provide further information for reducing the remaining logarithmic losses, as discussed in Section~\ref{sec:remaining}.
+
+
+
+
+\section{Spatial stopping and the frozen density}\label{sec:stopnew}
+\subsection{Words, intervals, and probability measures}
+Fix $t\in J$ and put $\ell_t=(1+t)/3$. A word of length $r$ is a sequence
+\[
+ w=((\epsilon_1,\eta_1),\ldots,(\epsilon_r,\eta_r)),
+ \qquad (\epsilon_i,\eta_i)\in\{0,1\}^2.
+\]
+Its projected left endpoint and hull are
+\[
+ y_w=\sum_{i=1}^r 4^{-i}(\epsilon_i+t\eta_i),\qquad
+ I_w=[y_w,y_w+\ell_t4^{-r}].
+\]
+Each word has probability $4^{-r}$. We retain different words with the same endpoint as different symbolic words in every count. Define
+\[
+ \mu_{r,t}=4^{-r}\sum_{|w|=r}\delta_{y_w},\qquad
+ u_{r,t}=\frac{\ind_{[0,\ell_t4^{-r}]}}{\ell_t4^{-r}},
+ \qquad f_{r,t}=\mu_{r,t}*u_{r,t}.
+\]
+The measure $f_{r,t}(x)\,dx$ is a probability measure supported on $S_r(t)$. The integer-valued interval count is
+\begin{equation}\label{eq:counting}
+ F_{r,t}(x)=\sum_{|w|=r}\ind_{I_w}(x)=\ell_t f_{r,t}(x).
+\end{equation}
+Endpoints of intervals have no effect on the integrals and may be assigned either value.
+
+Let $\mathsf M$ denote the uncentered Hardy--Littlewood maximal operator on the line. We use its weak $(1,1)$ bound and its strong $(p,p)$ bound for $p>1$, as stated in \cite[Chapter~I]{stein}. The following application is the spatial propagation step.
+
+\begin{lemma}[The probability of a first mark]\label{lem:markmass}
+Mark a word $w$ of length $r$ when $I_w$ meets $\{F_{r,t}\ge2K\}$. Retain the first marked prefix on each branch. Let $p_n(t)$ be the probability that a fair word has a marked prefix by depth $n$. Then
+\begin{equation}\label{eq:blockprop}
+ L_N(t)\le \frac{C}{K}+\ell_t(1-p_n(t))^{\lfloor N/n\rfloor}.
+\end{equation}
+In particular, if $t\in E_{N,K}$ and
+\[
+ n=\left\lfloor\frac{c\xi N}{\log(2+K)}\right\rfloor,
+ \qquad 0<\xi<1,
+\]
+then $p_n(t)\lesssim\xi$, for an absolute sufficiently small $c>0$ and all large $N$ in the range used below.
+\end{lemma}
+\begin{proof}
+A marked word has a witnessing point contained in at least $2K$ hulls of the same generation. Each such hull has length $\ell_t4^{-r}$ and mass $4^{-r}$. All descendants of these hulls remain inside an interval of length at most $3\ell_t4^{-r}$. Thus their terminal measure has average at least $c_1K$ on that interval. Every point of the hull of the marked word lies in a fixed enlargement with the same lower bound up to an absolute constant.
+
+The same assertion holds within any preceding parent word, by self-similarity. Divide a length-$N$ symbolic sequence into $b=\lfloor N/n\rfloor$ disjoint blocks of $n$ letters. If a block has a marked prefix when viewed from its own root, the projected terminal hull is contained in $\{\mathsf Mf_{N,t}\ge c_2K\}$. The weak maximal inequality bounds the length of this set by $C/K$.
+
+The blocks are independent. The total probability of words whose $b$ blocks all avoid a mark is $(1-p_n(t))^b$. Their terminal hulls have total length at most $\ell_t(1-p_n(t))^b$. Adding this contribution proves \eqref{eq:blockprop}. If $L_N(t)>C_{\rm pr}/K$, choose $C_{\rm pr}>2C$. Then
+\[
+ (1-p_n(t))^b\ge\frac{c_3}{K}.
+\]
+Taking logarithms and using $-\log(1-p)\ge p$ gives
+\[
+ p_n(t)\lesssim\frac{\log(2+K)}{b}
+ \lesssim\frac{n\log(2+K)}{N}\lesssim\xi.
+\]
+The last comparison uses $n=o(N)$, which holds for our parameter choices.
+\end{proof}
+
+Complete the first marked words by the unmarked words of depth $n$. The resulting family $\mathscr P$ is prefix free and satisfies
+\[
+ \sum_{w\in\mathscr P}4^{-|w|}=1.
+\]
+Write $\mathscr P_r$ for its marked words of length $r$ and
+\[
+ p_r=4^{-r}\#\mathscr P_r,\qquad p=\sum_{r=1}^n p_r\lesssim\xi.
+\]
+Replace the terminal descendants of every marked word by the uniform probability on its hull, keeping its original mass. The resulting density is
+\begin{equation}\label{eq:frozendef}
+ g_t(x)=\ell_t^{-1}\sum_{w\in\mathscr P}\ind_{I_w}(x).
+\end{equation}
+The mass beneath a marked word is exactly $4^{-|w|}$, so this replacement preserves the full probability mass.
+
+\begin{lemma}[Frozen energy and equal-depth neighbors]\label{lem:frozen}
+Uniformly in $t\in J$, $K$, and $n$,
+\begin{equation}\label{eq:frozenenergy}
+ \|g_t\|_2^2\lesssim K.
+\end{equation}
+At a fixed generation $r$, the left endpoints of first marked words have at most $CK$ elements in every interval of length $4^{-r}$, counting symbolic multiplicity. The density of the surviving terminal words is bounded by $CK$.
+\end{lemma}
+\begin{proof}
+A parent of a first marked word is unmarked. At any point, at most $2K$ surviving parents of a fixed generation can overlap. Otherwise each of those parents would meet a stack at the marking threshold. Each parent has four children. Thus at most $8K$ eligible child hulls of the next generation contain any point.
+
+Equal hull lengths imply the assertion about left endpoints. For example, divide an interval of length $4^{-r}$ into a bounded number of intervals shorter than $\ell_t4^{-r}$. Left endpoints in each such interval give hulls containing its right endpoint. The lower and upper bounds for $\ell_t$ are absolute on $J$. The same overlap estimate at depth $n$ gives the bound for the survivor density.
+
+To prove \eqref{eq:frozenenergy}, expand its integral as a sum over pairs of hulls in $\mathscr P$. Assign each intersecting pair to a member of greater length, breaking ties in a fixed order. Fix this member $I_w$, of depth $r$. If the other hull is shorter, its depth-$r$ ancestor has a surviving parent. An equal or longer interval meeting $I_w$ contains at least one of its two endpoints. Hence only $CK$ such depth-$r$ ancestors need be considered, by the preceding overlap estimate.
+
+Within any one ancestor $v$, the prefix-free descendants satisfy
+\[
+ \sum_{u\in\mathscr P:\,v\preceq u}|I_u|
+ =\ell_t\sum_{u:\,v\preceq u}4^{-|u|}
+ \le\ell_t4^{-r}=|I_w|.
+\]
+Therefore the sum of the intersection lengths assigned to $w$ is at most $CK|I_w|$. Finally,
+\[
+ \|g_t\|_2^2
+ \lesssim K\sum_{w\in\mathscr P}|I_w|
+ =K\ell_t\sum_{w\in\mathscr P}4^{-|w|}\lesssim K.
+\]
+\end{proof}
+
+\subsection{Discarded grid cells}
+Let $\sigma_t$ be the terminal measure of the marked words, so $\sigma_t(\R)=p$. Write
+\[
+ f_{n,t}(x)\,dx=f_{\mathrm{surv},t}(x)\,dx+\sigma_t,
+ \qquad 0\le f_{\mathrm{surv},t}\le CK.
+\]
+For a translated four-adic grid, discard a generation-$j$ cell if it meets a marked hull of depth at most $j$, or if its average terminal density exceeds $C'K$. We take $C'$ to be a sufficiently large absolute constant.
+
+\begin{lemma}[Mass discarded by the grid]\label{lem:goodcells}
+For every grid translation and every $j$, the union of discarded cells has terminal mass $O(p)$. On a retained cell, every residual belonging to a marked word of depth at most $j$ vanishes identically.
+\end{lemma}
+\begin{proof}
+If a cell meets an old marked hull, it lies in a fixed enlargement of that hull, because its length is at most a constant times the hull length. The witnessing stack has all of its descendants represented in $\sigma_t$. Some branches may have been assigned to an earlier mark, which still places their terminal descendants in $\sigma_t$. Thus the entire cell lies in $\{\mathsf M\sigma_t\ge cK\}$. These cells have total length $O(p/K)$. Their survivor mass is at most $CK$ times this length, and their marked mass is at most $p$.
+
+Let $V$ be the union of the cells with average terminal density greater than $C'K$. The cells of a single grid generation are disjoint, so
+\[
+ C'K|V|<\int_V f_{n,t},\qquad
+ \int_V f_{\mathrm{surv},t}\le CK|V|.
+\]
+Choose $C'>2C$. Subtracting gives $\int_Vf_{n,t}\le2\sigma_t(V)\le2p$. The union of the two classes therefore has terminal mass $O(p)$. Every residual is supported on its marked hull, so the last assertion follows from the first condition for retention.
+\end{proof}
+
+\subsection{Translated Fourier windows}
+Choose a nonnegative $\chi\in C_c^\infty((0,1))$ with positive integral and put $c_\chi=\int|\chi|^2$. For a generation-$j$ grid cell $I$, write
+\[
+ \chi_I(x)=\chi(4^j(x-\inf I)).
+\]
+Translate the whole grid by $\tau$, uniformly distributed on $[0,1]$. Average $j$ uniformly over the integers in $[n/4,n/2]$. Take $T=4^q$, put $k=j+q$, and use the Fourier convention
+\[
+ \widehat\nu(\zeta)=\int e(-\zeta x)\,d\nu(x).
+\]
+For later use define
+\begin{equation}\label{eq:windowdefs}
+ S_I(z)=\widehat{\chi_I\mu_{k,t}}(4^kz),\qquad
+ H_I(z)=\widehat{\chi_I f_{n,t}}(4^kz),\qquad
+ \Psi(z)=\widehat f_{n-k,t}(z).
+\end{equation}
+
+\begin{lemma}[Averaging the windows]\label{lem:windows}
+For every finite measure $\nu$,
+\begin{equation}\label{eq:win}
+ \E_\tau\sum_{I\ \mathrm{all}}|\widehat{\chi_I\nu}(4^kz)|^2
+ =\int|\widehat\chi(w)|^2
+       |\widehat\nu(4^k(z+w/T))|^2\,dw.
+\end{equation}
+For $H_I(z)-\Psi(z)S_I(z)$ the integrand on the right is
+\[
+ |\widehat\chi(w)|^2
+ |\widehat\mu_{k,t}(4^k(z+w/T))|^2
+ |\Psi(z+w/T)-\Psi(z)|^2.
+\]
+\end{lemma}
+\begin{proof}
+Averaging the sum over translated cells gives $4^j$ times the integral over their left endpoint. Apply Plancherel in that endpoint. The Fourier variable shifts the original frequency by $4^jw$, and $4^j=4^k/T$. This proves the first identity. The convolution factorization
+\[
+ \widehat f_{n,t}(4^kz')
+ =\widehat\mu_{k,t}(4^kz')\widehat f_{n-k,t}(z')
+\]
+then gives the second identity, with $\Psi(z)$ held fixed before the translation average.
+\end{proof}
+
+The two relevant product identities are
+\begin{align}
+ 4^k|\widehat\mu_{k,t}(4^kz)|^2
+ &=R_k(z)R_k(tz),\\
+ R_k(z)&=\prod_{d=0}^{k-1}(1+\cos(2\pi4^dz)),\\
+ |\Psi(z)|&=A_{n-k}(z)A_{n-k}(tz)
+       |\sinc(\pi\ell_t4^{-(n-k)}z)|,\\
+ A_l(z)&=\prod_{i=1}^l|\cos(\pi z/4^i)|.
+\end{align}
+We use $\sinc u=\sin(u)/u$, with value one at zero. These identities follow directly by taking the Fourier transform of each independent digit and of the final uniform hull.
+
+
+
+
+\section{Angular averaging for the two prefix products}\label{sec:angular}
+We first establish the angular comparison used to choose the Fourier frequencies. All estimates in this section are uniform in the number of factors of the products. This uniformity is needed because their canonical part can have depth comparable to $N$, whereas the auxiliary frequency parameters involve powers of $\log N$.
+
+Fix compact intervals $J_x,J_y\subset(0,\infty)$. All planar amplitudes below are supported in $J_x\times J_y$. The map from planar to angular coordinates is
+\[
+                       (x,y)\longmapsto t=y/x.
+\]
+If the planar amplitude is $H(x,y)$, its angular density is obtained by integrating $xH(x,tx)$ in $x$. Conversely a smooth amplitude $h(t,x)$ in this last integral corresponds to $H(x,y)=x^{-1}h(y/x,x)$. Compactness of the charts controls both changes of variables and all the derivatives that occur below.
+
+\subsection{The coefficient estimates}
+We use nonnegative products
+\begin{equation}\label{eq:gap}
+ P(x)=\prod_{j\ge0}\bigl(1+r_j\cos(2\pi4^jSx)\bigr),
+ \qquad 0\le r_j\le1,\qquad S=4^h,
+\end{equation}
+where $h$ is a nonnegative integer and only finitely many $r_j$ are nonzero. Missing factors are represented by $r_j=0$. In particular products with different initial gaps can all be treated as products beginning at frequency one, after inserting zero amplitudes.
+
+Write $c_P(n)$ for the coefficient of $e(Snx)$. These coefficients are nonnegative. If
+\[
+                         n=\sum_j\epsilon_j4^j,
+                  \qquad \epsilon_j\in\{-1,0,1\},
+\]
+then
+\[
+                 c_P(n)=\prod_{\epsilon_j\ne0}\frac{r_j}{2}.
+\]
+For other integers the coefficient is zero. The signed representation is unique. Indeed the contribution from the largest differing position has magnitude at least $4^j$, while the sum of all smaller differing contributions is at most $2(4^j-1)/3<4^j$.
+
+For every interval $I\subset\mathbb R$ of length $U\ge1$,
+\begin{equation}\label{eq:digitcounts}
+ \sum_{n\in I}c_P(n)\lesssim U^{1/2},\qquad
+ \sum_{n\in I}c_P(n)^2\lesssim U^A,
+ \qquad A=\log_4(3/2)<\frac13.
+\end{equation}
+The implicit constants are absolute and do not depend on the position of $I$. To prove these bounds, choose $l$ with $4^l\asymp U$ and split a signed word before position $l$. Its lower part has absolute value at most $(4^l-1)/3$. Once $n$ is restricted to $I$, only a bounded number of higher labels remain possible. For each higher label the sums over the lower labels are bounded by
+\[
+ \prod_{j<l}(1+r_j)\le2^l,
+ \qquad
+ \prod_{j<l}(1+r_j^2/2)\le(3/2)^l,
+\]
+respectively. This proves \eqref{eq:digitcounts}. It also proves the mean-one identity and the prefix estimate
+\[
+       \int_{\mathbb T}P=1,\qquad
+       \int_{\mathbb T}\prod_{j<l}
+                    (1+r_j\cos(2\pi4^jx))^2\le(3/2)^l.
+\]
+Here $\mathbb T=\mathbb R/\mathbb Z$ carries normalized Lebesgue measure.
+
+\subsection{The high angular frequencies}
+Fix a smooth multiplier $m$ supported in $c_0\le|\zeta|\le C_0$, and let $\Delta_R$ have multiplier $m(\zeta/R)$. The constants below may depend on this fixed multiplier and on finitely many seminorms of the amplitude. They remain uniform under linear modulations of arbitrary size.
+
+\begin{lemma}[Angular high frequencies]\label{lem:tail}
+Let $Q_1,Q_2$ be finite products of the form \eqref{eq:gap}, with arbitrary initial gaps and amplitudes in $[0,1]$. For $a_1,a_2\in\mathbb R$, let $\nu$ be the image under $y/x$ of
+\[
+        H(x,y)e(a_1x+a_2y)Q_1(x)Q_2(y)\,dx\,dy,
+             \qquad H\in C_c^\infty(J_x\times J_y).
+\]
+Then for $R\ge2$,
+\[
+       \|\Delta_R\nu\|_{L^1(\mathbb R)}
+                \lesssim R^{-\delta},
+       \qquad \delta=\frac{1-3A}{4}>0.
+\]
+The constant is independent of $a_1,a_2$, of the two initial gaps, and of the two depths.
+\end{lemma}
+
+\begin{proof}
+Choose $V=4^l\asymp\sqrt R$ and put $w=V^{-1}$. After including the initial zero amplitudes, decompose each product into its factors of frequency below $V$ and its remaining factors. In the first coordinate write
+\[
+ Q_1(x)=Q_{1,<}(x)\,P_1(Vx).
+\]
+The periodic function $P_1$ is again a finite product of the required form. The second coordinate has an analogous decomposition. By \eqref{eq:digitcounts},
+\[
+       \deg Q_{1,<}=O(V),\qquad
+       \int_{\mathbb T}Q_{1,<}^2\lesssim V^A.
+\]
+Both prefixes are nonnegative and have mean one.
+
+Take a nonnegative smooth partition of unity at scale $V^{-1}$ in each input coordinate. The first-coordinate windows have centers $x_i=i/V$ and support $|Vx-i|\le2$. Only $O(V)$ centers meet a fixed enlargement of $J_x$. For a sufficiently large fixed integer $M$ set
+\[
+ p_i=\int_{\mathbb R}Q_{1,<}(x)(1+|Vx-i|)^{-M}\,dx.
+\]
+Use $q_\ell$ for the analogous quantities in the second coordinate. A Schwartz reproducing kernel whose Fourier transform equals one on the spectrum of the prefix gives, for every fixed $r$,
+\[
+ \sup_{|u|\le2}
+ \left|\partial_u^rQ_{1,<}\bigl(x_i+u/V\bigr)\right|
+                         \lesssim_{r,M}Vp_i.
+\]
+The kernel and its derivatives have rapidly decreasing absolute values, so nonnegativity of $Q_{1,<}$ permits the same bound with the positive weight defining $p_i$.
+
+The local masses satisfy
+\begin{equation}\label{eq:angular-local-mass}
+ \sum_i p_i\lesssim1,\qquad
+ \sum_i p_i^2\lesssim V^{-1+A}.
+\end{equation}
+For the first assertion sum the kernels and use periodicity and the mean-one property on a fixed enlarged chart. For the second, Cauchy--Schwarz against the defining kernel gives
+\[
+ p_i^2\lesssim V^{-1}\int Q_{1,<}(x)^2
+                              (1+|Vx-i|)^{-M}\,dx.
+\]
+Summing in $i$ and using the prefix squared-norm estimate proves the assertion. The rapidly decreasing tails outside the enlarged chart have the same bound. Both statements hold for $q_\ell$ as well.
+
+On a rectangle put $x=x_i+u/V$, $y=y_\ell+v/V$, and divide its input measure by $p_iq_\ell$. The resulting measure has the form
+\[
+  e\bigl((a_1/V)u+(a_2/V)v\bigr)
+        P_1(u)P_2(v)A_{i\ell}(u,v)\,du\,dv,
+\]
+up to a constant of modulus one. The amplitudes $A_{i\ell}$ have compact support in $|u|,|v|\le2$ and uniformly bounded derivatives of every fixed order. The bounds just proved include the Jacobian $V^{-2}$. The total variation of each normalized input measure is bounded, because each $P_i$ is nonnegative, periodic and mean one. We retain the displayed linear modulation in the phase throughout the calculation.
+
+Let $d_1,d_2$ be the Fourier coefficients of the two periodic tails. Define the envelopes
+\[
+ \beta_r(\eta)=\sum_{n\in\mathbb Z}
+                    d_r(n)(1+|n-\eta|)^{-M},\qquad r=1,2.
+\]
+For every real interval $I$ of length $O(V)$,
+\begin{equation}\label{eq:angular-envelope}
+ \sum_{j\in\mathbb Z:\,[j,j+1]\cap I\ne\varnothing}
+               \sup_{\eta\in[j,j+1]}\beta_r(\eta)^2
+                         \lesssim V^A.
+\end{equation}
+To check this, Cauchy--Schwarz bounds the square of the defining sum by a constant times
+\[
+              \sum_n d_r(n)^2(1+|n-\eta|)^{-M}.
+\]
+Sum over the unit cells meeting $I$. The indices within a fixed enlargement of $I$ cost $O(V^A)$ by \eqref{eq:digitcounts}. For more distant indices divide into dyadic enlargements of $I$ and use the rapidly decreasing weight. Taking $M>A+2$ makes the resulting series convergent. This argument is uniform in the location of $I$.
+
+Group the rectangle center slopes $s_{i\ell}=y_\ell/x_i$ into intervals $I_j$ of length $V^{-1}$, with centers $s_j$. Set
+\[
+                 p_j^*=\sum_{s_{i\ell}\in I_j}p_iq_\ell.
+\]
+For fixed $i$, a single slope bin contains at most a bounded number of $\ell$, since consecutive $y_\ell/x_i$ are separated by a constant times $V^{-1}$. If $h_i(j)$ denotes the sum of $q_\ell$ in that bin, then
+\[
+ \sum_j h_i(j)^2\lesssim\sum_\ell q_\ell^2.
+\]
+Minkowski's inequality and \eqref{eq:angular-local-mass} imply
+\begin{equation}\label{eq:angular-bin-mass}
+             \sum_j(p_j^*)^2\lesssim V^{-1+A}.
+\end{equation}
+
+The local output coordinate is
+\[
+ G_{i\ell}(u,v)
+   =V\left(\frac{y_\ell+v/V}{x_i+u/V}-s_{i\ell}\right)
+   =\frac{v-s_{i\ell}u}{x_i}+E_{i\ell}(u,v).
+\]
+All fixed-order derivatives of $E_{i\ell}$ are $O(V^{-1})$. The global angular annulus $|\zeta|\asymp R$ becomes an annulus of radius $R/V\asymp V$ in this local output coordinate. If $\eta$ denotes its Fourier variable, the derivatives of $e(-\eta E_{i\ell})$ are uniformly bounded on that annulus. Expand the two periodic tails and integrate by parts against the remaining smooth amplitude. The transform of the normalized local output is bounded by
+\[
+ C\beta_1\left(-s_{i\ell}\eta/x_i-a_1/V\right)
+       \beta_2\left(\eta/x_i-a_2/V\right).
+\]
+The constants are uniform in the two modulation parameters because their contributions have remained explicit linear phases.
+
+In the squared annular integral change variables to $z=\eta/x_i$. Since $x_i$ stays in a fixed compact positive interval, all resulting ranges lie in $cV\le|z|\le CV$, with fixed $c,C>0$. For a bin center $s_j$ define
+\[
+ H_j=\int_{cV\le|z|\le CV}
+       \beta_2(z-a_2/V)^2
+       \sup_{|s-s_j|\le C/V}
+                     \beta_1(-sz-a_1/V)^2\,dz.
+\]
+This definition covers every rectangle in the bin and removes any dependence on its radial center $x_i$. At fixed $z$, the points $-s_jz-a_1/V$ are separated by a positive constant and occupy an interval of length $O(V)$. The extra supremum moves them by only a bounded distance. Applying \eqref{eq:angular-envelope} to this first envelope, and then to the second envelope in the $z$ integral, gives
+\begin{equation}\label{eq:angular-H-sum}
+                         \sum_jH_j\lesssim V^{2A}.
+\end{equation}
+
+Plancherel now bounds the squared annular norm of each normalized local output by $CH_j$. Its support before projection lies in a fixed bounded interval in the local output variable. On a fixed enlargement of that interval, Cauchy--Schwarz bounds its projected $L^1$ norm by $C\sqrt{H_j}$. Outside the enlargement, the kernel of the annular projection has $L^1$ tail $O_M(V^{-M})$. The bounded input variation gives the same tail bound for its convolution. These are the usual smooth Fourier-kernel estimates and Plancherel identity \cite{steinFourier}.
+
+Rescaling the output preserves its $L^1$ norm. Sum the rectangle estimates, and then use \eqref{eq:angular-bin-mass} and \eqref{eq:angular-H-sum}. The result is
+\[
+ \|\Delta_R\nu\|_1
+   \lesssim\sum_jp_j^*\sqrt{H_j}+O_M(V^{-M})
+   \lesssim V^{(-1+3A)/2}
+   \lesssim R^{-(1-3A)/4}.
+\]
+\end{proof}
+
+\subsection{Removing the transverse oscillation}
+The next proposition applies before restriction to a measurable set of slopes. Its conclusion is an angular $L^1$ estimate, so the error retains the same bound after integration over any such set. Keeping this order avoids imposing regularity on the exceptional slope set.
+
+\begin{proposition}[Removing the transverse oscillation]\label{prop:mix}
+Let $P_1,P_2$ have the form \eqref{eq:gap} with common gap $S=4^h\ge1$. Let $h(t,x)$ be a smooth compactly supported amplitude on a fixed chart with $x,t>0$, and let $a,b\in\mathbb R$. Write
+\[
+ F(t)=\int h(t,x)e((a+bt)x)P_1(x)P_2(tx)\,dx,
+               \qquad u=a+Sn,\quad v=b+Sm.
+\]
+In the Fourier expansion of $F$, let $F_0$ retain precisely the terms with $v=0$. Suppose every other occurring vertical frequency satisfies $|v|\ge c_*S$, for a fixed $c_*>0$. Then
+\begin{equation}\label{eq:transverse-sharp-gap}
+          \|F-F_0\|_{L^1(dt)}
+                   \lesssim S^{-1}\log(2+S).
+\end{equation}
+The estimate is uniform in $a,b$ and in both depths. In particular it implies $O(S^{-1}\log(2P_0))$ whenever $P_0\ge\max(2,S)$. If $a,b\in S\mathbb Z$, one may instead retain only $u=v=0$, with the same error. The corresponding statement in the other coordinate follows on the reciprocal chart.
+\end{proposition}
+
+\begin{proof}
+There is at most one index $m_0$ with $b+Sm_0=0$. If it occurs, then
+\[
+ F_0(t)=c_{P_2}(m_0)
+             \int h(t,x)e(ax)P_1(x)\,dx.
+\]
+Otherwise $F_0=0$. For every fixed nonnegative integer $r$,
+\[
+ \|\partial_t^rF_0\|_1
+   \le c_{P_2}(m_0)\int\!\int
+                 |\partial_t^rh(t,x)|P_1(x)\,dx\,dt
+   \lesssim_r1.
+\]
+This uses compact support, $c_{P_2}(m_0)\le1$, and the mean-one periodicity of $P_1$. In particular these derivative bounds have no dependence on $a$, $b$, or the depth of either product.
+
+Choose a smooth angular low pass $\Lambda_{R_0}$ with frequency support $|\zeta|\le CR_0$, where
+\[
+                    R_0=C_*(2+S)^{C_2}.
+\]
+The fixed constants $C_*,C_2$ are large enough for the chart and for the positive exponent $\delta$ in Lemma~\ref{lem:tail}. A dyadic decomposition of $1-\Lambda_{R_0}$, followed by that lemma, gives
+\[
+         \|(1-\Lambda_{R_0})F\|_1\lesssim R_0^{-\delta}.
+\]
+The derivative bounds just proved give an arbitrarily large negative power of $R_0$ for the corresponding high pass of $F_0$. Increase $C_2$ so that both are $O((2+S)^{-10})$.
+
+For the remaining frequencies first consider $c_*S\le|v|\le R_0^2$. Expand both products. A term before its coefficient is
+\[
+                   G_{u,v}(t)=\int h(t,x)e((u+vt)x)\,dx.
+\]
+Repeated integration by parts in $x$ gives
+\[
+             |G_{u,v}(t)|\lesssim_M(1+|u+vt|)^{-M}.
+\]
+If $J'$ is a fixed interval containing the angular support of $h$, then the substitution $z=u+vt$ yields
+\[
+ \|G_{u,v}\|_1
+       \lesssim_M |v|^{-1}
+          (1+\operatorname{dist}(u,-vJ'))^{-M+1}.
+\]
+On a shell $W\le|v|<2W$, the possible vertical labels have total coefficient mass at most $C(1+W/S)^{1/2}$. For each such $v$, the coefficient sum over horizontal labels, with the last rapidly decreasing weight included, has the same bound. To see this, apply \eqref{eq:digitcounts} to the interval $-vJ'$ in the $u$ variable and then to successive enlargements of that interval. The weight makes the enlargement sum convergent. Thus the full shell has angular $L^1$ norm at most
+\[
+            C W^{-1}(1+W/S)\lesssim S^{-1}.
+\]
+The estimate also holds after the low pass, whose convolution kernel has bounded $L^1$ norm. There are $O(1+\log R_0)=O(\log(2+S))$ shells in this range.
+
+It remains to consider $|v|>R_0^2$. Sum the horizontal modes back into $e(ax)P_1(x)$. For $|\zeta|\le CR_0$, the angular Fourier transform has phase $t(vx-\zeta)$. On the positive compact $x$ chart,
+\[
+                      |vx-\zeta|\gtrsim |v|.
+\]
+Integrating by parts in $t$ and then integrating $P_1$ in $x$ shows, for $r=0,1,2$,
+\[
+ \left|\partial_\zeta^r
+    \widehat{\int h(t,x)e(ax+vtx)P_1(x)\,dx}(\zeta)\right|
+                                      \lesssim_M|v|^{-M}.
+\]
+The horizontal modulation has modulus one and never needs to be differentiated. Multiplying by the smooth low-pass symbol and using Fourier inversion twice gives an $L^1$ bound $C_MR_0|v|^{-M}$ for this vertical mode. Since the $v$ are $S$-spaced and their coefficients are at most one, the sum over $|v|>R_0^2$ is $O((2+S)^{-10})$ after increasing $M$.
+
+These bounds prove \eqref{eq:transverse-sharp-gap}. Notice that the cutoff depended only on $S$. Uniformity in the modulation parameters in Lemma~\ref{lem:tail} is what permits this choice.
+
+Finally suppose $a,b\in S\mathbb Z$. In the retained $v=0$ expression the nonzero horizontal frequencies are multiples of $S$. Repeated integration by parts in $x$, followed by \eqref{eq:digitcounts}, bounds their angular $L^1$ sum by $O_M(S^{-M})$ for any fixed $M$. When $S=1$ the same assertion is a bounded error, which suffices for the stated conclusion. Changing variables $y=tx$ gives the reciprocal-coordinate version, with its smooth Jacobian absorbed into the amplitude.
+\end{proof}
+
+\subsection{Insertion of periodic test functions}
+For a periodic function $G$ with absolutely summable Fourier coefficients, write
+\[
+                  \|G\|_{\mathcal A}=\sum_{n\in\mathbb Z}|\widehat G(n)|.
+\]
+If $G$ is inserted in the first coordinate, expand it into its Fourier series and apply Proposition~\ref{prop:mix} to each modulation. The error is at most
+\[
+                  C S^{-1}\log(2+S)\|G\|_{\mathcal A}.
+\]
+For two inserted functions the corresponding product of their Wiener norms occurs, provided the vertical frequency separation in the proposition holds for the resulting modulations. In the applications involving a one-coordinate test, the other coordinate has no added modulation. Its nonzero frequencies are multiples of $S$, so this separation is automatic. For a test in the second coordinate first use the reciprocal chart.
+
+No bound on the Fourier support of the inserted first-coordinate test is needed here. If one approximates an absolutely convergent Fourier series by finite sums, its omitted part has uniform norm at most its omitted Wiener norm. The unmodulated planar product has bounded mass on the fixed compact chart, so the same approximation passes through the integrals. All these comparisons are established on the whole angular chart and then integrated over the specified measurable slope set.
+
+For the exterior-frequency comparison we also use the following form of the same proof. Suppose the product gap is $D\ge1$, where $D$ is a power of four, and retain the terms with zero \emph{canonical} vertical index. Write the added modulation as $e((a+bt)x)$ with $|a|,|b|\le D/3$. On a fixed positive chart containing $[1/4,1]$ and supported in $t<3/2$, the retained term is
+\[
+                      F_{\rm can,0}(t)
+                =\int h(t,x)e((a+bt)x)P_1(x)\,dx.
+\]
+Its derivatives of order $r$ are $O_r((1+D)^r)$. Choose the angular cutoff $R_0=C(2+D)^{C_2}$ in the preceding proof. The high pass of this term is still arbitrarily small as a power of $D$, by taking sufficiently many derivatives. All other vertical frequencies satisfy $|b+Dm|\ge2D/3$, and the other arguments are unchanged. It follows that
+\[
+                  \|F-F_{\rm can,0}\|_1
+                          \lesssim D^{-1}\log(2+D).
+\]
+In $F_{\rm can,0}$, every nonzero horizontal canonical index obeys
+\[
+                       |Dn+a+bt|\ge D/6.
+\]
+Repeated integration by parts in $x$ therefore removes these terms with error $O_M(D^{-M})$. The term with both canonical indices zero retains the full added modulation. This version is the one used when the weak weight is expanded into Fourier modes inside the exterior-frequency comparison.
+
+
+
+
+\section{Weak products and conditional branch laws}\label{sec:weak}
+The auxiliary product must have a smaller peak than the canonical product, while retaining nearly the same logarithmic behavior. This section makes that comparison at each digit. We use the weak masks
+\[
+ w_a(x)=1+(1-a)\cos(2\pi x),\qquad 0<a\le1/2,
+\]
+and write $w_0(x)=1+\cos(2\pi x)=2\cos^2(\pi x)$ for the canonical mask.
+
+For every $y\in\mathbb T=\R/\Z$,
+\begin{equation}\label{eq:branchsum}
+ \frac14\sum_{4x=y}w_a(x)=1.
+\end{equation}
+Consequently a finite product
+\[
+ P(x)=\prod_{j=0}^{b}w_{a_j}(4^jx),
+ \qquad 0\le a_j\le1,
+\]
+has circle integral one. A missing slot means $a_j=1$. Successively pushing the measure $P(x)\,dx$ forward under multiplication by four removes its lowest mask. In particular the conditional probability of an inverse branch at slot $j$ is $w_{a_j}(x)/4$. This finite probability law is the only Riesz-product law needed in the proof.
+
+\begin{lemma}[Uniform interval masses]\label{lem:orbitmass}
+Every such finite law, each of its orbit marginals, and every weak limit of these laws satisfies
+\begin{equation}\label{eq:orbitmass}
+ \nu(I)\lesssim |I|^{1/2}
+\end{equation}
+for intervals $I\subset\mathbb T$ of length at most one.
+\end{lemma}
+\begin{proof}
+Choose $h$ so that $4^{-h}\asymp |I|$. The first $h$ masks have product at most $2^h$. The remaining tail has period $4^{-h}$ and mean one. An interval of length comparable to one tail period meets only boundedly many periods, so
+\[
+ \int_I P\lesssim 2^h4^{-h}\asymp |I|^{1/2}.
+\]
+If the product ends before slot $h$, the same upper bound follows by its supremum. Orbit marginals are again products of the same form. The inequality passes to weak limits by enlargement of the interval.
+\end{proof}
+
+We will compare $w_a$ with a positive regularization of $w_0$. Let $0<\zeta\le a/2$, and put
+\[
+ Y(x)=\log\frac{w_a(x)}{w_\zeta(x)},\qquad
+ k(y)=\frac14\sum_{4x=y}w_a(x)Y(x).
+\]
+The vectors $(w_a(x)/4)_{4x=y}$ and $(w_\zeta(x)/4)_{4x=y}$ are probability vectors. Their relative entropy is $k(y)$, so $k\ge0$. The estimate below records its size as $a\downarrow0$.
+
+\begin{lemma}[Branch entropy and second moment]\label{lem:entropy}
+If $\nu$ is any orbit marginal covered by Lemma~\ref{lem:orbitmass}, then
+\begin{equation}\label{eq:branch-quant}
+ \int k(y)\,d\nu(y)
+ +\int\frac14\sum_{4x=y}w_a(x)Y(x)^2\,d\nu(y)
+ \lesssim a^{5/4}.
+\end{equation}
+The constant is uniform in the length and composition of the later product and in $0<\zeta\le a/2$.
+\end{lemma}
+\begin{proof}
+Write $d=\operatorname{dist}(y,\Z)$. Of the four inverse branches, only the branch near $x=1/2$ can approach a zero of $w_0$. On that branch $w_0(x)\asymp d^2$ for small $d$. All other branches have $w_0(x)$ bounded below by an absolute constant.
+
+In the entropy sum subtract the linear term $w_a-w_\zeta$. Its sum vanishes by \eqref{eq:branchsum}. For $d>\sqrt a$, Taylor's inequality bounds both relevant branch sums by
+\[
+ C\left(a^2+\frac{a^2}{d^2}\right).
+\]
+For $d\le\sqrt a$, both are bounded by
+\[
+ Ca\left(1+\log^2\frac{a}{d^2}\right)
+\]
+away from $d=0$, which has zero $\nu$-mass. The positive regularization only reduces the logarithmic singularity in this upper bound.
+
+To integrate the near part, divide $0<d\le\sqrt a$ into the intervals
+\[
+ 2^{-h-1}\sqrt a<d\le2^{-h}\sqrt a,\qquad h\ge0.
+\]
+Lemma~\ref{lem:orbitmass} gives mass $O(a^{1/4}2^{-h/2})$ to the $h$th interval. Its contribution is at most
+\[
+ Ca^{5/4}(1+h^2)2^{-h/2}.
+\]
+The series converges. The outer dyadic intervals give the same bound by summing $a^2d^{-2}\nu\{\operatorname{dist}(y,\Z)\lesssim d\}$. The bounded branches contribute $O(a^2)$. These estimates prove \eqref{eq:branch-quant}.
+\end{proof}
+
+At an active slot of a finite product, define
+\[
+ D_j(x)=Y(4^jx)-k(4^{j+1}x).
+\]
+Conditional expectation under the branch law gives
+\[
+ \mathbb E[D_j\mid4^{j+1}x]=0.
+\]
+Thus the $D_j$ are reverse martingale differences. The basic conditional-expectation facts may be found in \cite{williams}. In particular they are pairwise orthogonal, and Lemma~\ref{lem:entropy} yields
+\begin{equation}\label{eq:orthovar}
+ \int_{\mathbb T}\left|\sum_{j\in I}D_j(x)\right|^2P(x)\,dx
+ \lesssim |I|a^{5/4}
+\end{equation}
+for every interval $I$ of active slots. We use a finite dyadic majorant for the maximal partial sum. This makes it possible to transfer the bound to the angularly restricted measure with a controlled Fourier norm.
+
+
+
+\subsection{Weighted logarithms have a small Wiener norm}
+Let $0<\zeta\le a/2\le1/4$ and $Y=\log(w_a/w_\zeta)$. Then
+\begin{equation}\label{eq:weighted-log-wiener}
+ \|w_aY\|_{\mathcal A}
+ \lesssim a\left(1+\log\frac a\zeta\right).
+\end{equation}
+In particular, if $a$ and $\zeta$ are fixed negative powers of $L$, the conditional drift and variance satisfy
+\begin{equation}\label{eq:drift-variance-wiener}
+ \|k\|_{\mathcal A}\lesssim a\log L,
+ \qquad \|v\|_{\mathcal A}\lesssim a\log^2L,
+\end{equation}
+where $k=\mathcal P_4(w_aY)$, $v=\mathcal P_4(w_aY^2)-k^2$, and
+$\mathcal P_4F(y)=\frac14\sum_{4x=y}F(x)$.
+
+Here is a direct proof of \eqref{eq:weighted-log-wiener}. Write
+\[
+ w_c(x)=A_c|1+r_ce(x)|^2,\qquad A_c=(1+r_c^2)^{-1},
+ \qquad b=(1-a)/2.
+\]
+Then $r_a<r_\zeta<1$, $1-r_c\asymp\sqrt c$, and
+\[
+ r_a=b(1+r_a^2).
+\]
+The nonzero Fourier coefficients of $\log w_c$ are
+$(-1)^{n+1}r_c^{|n|}/|n|$. For $n\ge2$ the coefficient of $w_aY$, up to its alternating sign, is
+\[
+ F_n(r_a)-F_n(r_\zeta),\qquad
+ F_n(r)=\frac{r^n}{n}
+       -b\left(\frac{r^{n-1}}{n-1}+\frac{r^{n+1}}{n+1}\right).
+\]
+Its derivative is
+\[
+ F_n'(r)=r^{n-2}\big(r-b(1+r^2)\big).
+\]
+On $r_a\le r\le r_\zeta$ the last bracket lies between zero and $a$.
+Summing the absolute values of these coefficients therefore gives
+\[
+ \sum_{n\ge2}|F_n(r_a)-F_n(r_\zeta)|
+ \le a\int_{r_a}^{r_\zeta}\frac{dr}{1-r}
+ \lesssim a\left(1+\log\frac a\zeta\right).
+\]
+The zeroth coefficient is
+\[
+ \int_{r_a}^{r_\zeta}\left(\frac{2r}{1+r^2}-2b\right)dr=O(a^{3/2}).
+\]
+The first coefficient is
+\[
+ \int_{r_a}^{r_\zeta}
+ \left(-1+b\left(\frac{2r}{1+r^2}+r\right)\right)dr=O(a).
+\]
+For the latter bound use that the integrand vanishes at $a=0,r=1$, is
+$O(a+1-r)$, and the interval has length $O(\sqrt a)$. This proves
+\eqref{eq:weighted-log-wiener}. The operator $\mathcal P_4$ contracts the Wiener norm. Also
+\[
+ \|w_aY^2\|_{\mathcal A}
+ \le\|w_aY\|_{\mathcal A}\|Y\|_{\mathcal A}
+ \lesssim a\log^2L.
+\]
+These facts prove \eqref{eq:drift-variance-wiener}.
+
+\subsection{Spectral gaps for centered observations}
+In the following paragraphs $H$ is a polynomial feature degree. It is independent of the gap-block length introduced later. The following fact allows most high-slot observations to be transferred with a much smaller angular error. Suppose $P$ is the mixed product in the manuscript, with weak masks on the active slots. Let $F_j(x)$ be a polynomial feature at slot $j$, of degree at most $H$ in $4^jx$, and define its centered version
+\[
+ D_j(x)=F_j(x)-\mathbb E[F_j\mid4^{j+1}x].
+\]
+The expectation here is computed using the current weak inverse-branch law. Let $v_j(4^{j+1}x)=\mathbb E[D_j^2\mid4^{j+1}x]$. Assume all polynomial features in this paragraph have degree at most a fixed multiple of $H$ in their slot variables.
+
+Then $PD_j$ has no Fourier frequencies of magnitude smaller than $c4^j$. The same is true of
+\[
+ P\big(D_j^2-v_j(4^{j+1}x)\big).
+\]
+For $j<h$, the product $PD_jD_h$ has no Fourier frequencies of magnitude smaller than
+\begin{equation}\label{eq:cross-spectral-gap}
+                         c4^h/H.
+\end{equation}
+These statements hold independently of the length of the later canonical prefix.
+
+To verify the first assertion, put $X=4^jx$. Conditional centering means that
+$w_a(X)D_j(X)$ has no Fourier coefficient with index divisible by four. Multiplying by all later factors leaves this residue restriction unchanged. Its nonzero frequencies therefore have magnitude at least $4^j$. The earlier product has degree at most $(4^j-S)/3$, so it leaves a gap at least $2\cdot4^j/3$. The same reasoning applies to the centered squared observation.
+
+For the cross term, low-slot centering gives a gap $c4^j$ because $D_h$ is measurable at the next orbit level after $j$. If $h-j\le\log_4(C H)$, this implies \eqref{eq:cross-spectral-gap}. In the other case, use high-slot centering. The earlier product has degree less than $4^h/3$, and multiplying by $D_j$ adds at most $H4^j<4^h/6$ after fixing $C$ sufficiently large. The high-slot centered factor and all later factors have gap at least $4^h$. The remaining gap is therefore at least $4^h/2$, which also proves \eqref{eq:cross-spectral-gap}.
+
+\subsection{Angular transfer of a horizontally separated test}
+Let $F$ be a trigonometric polynomial and suppose $P_1F$ has Fourier gap $G$. Let
+\[
+ \mathcal E_F(t)=\int h(t,x)P_1(x)(P_2(tx)-1)F(x)\,dx.
+\]
+For any $R_0\ge C$ with $G\ge CR_0^2$, the proof of the angular replacement proposition gives
+\begin{equation}\label{eq:high-test-transfer}
+ \|\mathcal E_F\|_1\lesssim\|F\|_{\mathcal A}R_0^{-\delta},
+\end{equation}
+where $\delta=(1-3\log_4(3/2))/4>0$. The constants are uniform in the product depths.
+
+For clarity, its high angular frequencies have precisely this bound by expanding $F$ into modulations and using the uniform high-frequency lemma. For the low angular frequencies, split vertical modes at $R_0^2$. If $|v|\le R_0^2$, the horizontal gap ensures $|u+vt|\gtrsim|u|$ on the compact chart. Repeated integration in $x$ then makes the contribution arbitrarily small as a power of $R_0$. The coefficient interval bound for $P_1F$ follows by convolution from that of $P_1$, at a cost $\|F\|_{\mathcal A}$. The vertical coefficient mass below $R_0^2$ has the usual polynomial bound. These bounds make the sum converge uniformly in the prefix depth. For $|v|>R_0^2$, sum the horizontal modes into $P_1F$ and integrate in the angular variable. Its compact-chart $L^1$ input norm is $O(\|F\|_{\mathcal A})$, so the far-mode proof is unchanged. The retained zero-vertical term obeys the same high-horizontal gap estimate. This proves \eqref{eq:high-test-transfer}.
+
+Choose $R_0$ to be a fixed sufficiently large power of $SL$. The depth
+\[
+                    J_0=\lceil\log_4(C H R_0^2)\rceil
+\]
+is $O(\log S+\log L)$ whenever $H$ is a fixed power of $L$. All cross terms whose higher slot exceeds $J_0$, and all centered square terms after $J_0$, have the small error in \eqref{eq:high-test-transfer}. The power in $R_0$ may be taken sufficiently large that even their total number, polynomial in $L$, is absorbed by $S^{-1}L^{-A}$ for any prescribed fixed $A$.
+
+For the remaining $O(J_0^2)$ pairs use the original angular transfer. Each pair has Wiener norm $O(\log^2L)$. The dyadic maximal-square majorant adds at most $O(\log^2M)$ multiplicity. Its error is therefore
+\[
+ O\big(S^{-1}L J_0^2\log^2L\log^2M\big)
+ =O\big(S^{-1}L^3\log^4L\big).
+\]
+The conditional variance terms have summed Wiener norm
+$O(Ma\log^2L\log^2M)=O(L\log^4L)$ by
+\eqref{eq:drift-variance-wiener}, so their transfer costs only
+$O(S^{-1}L^2\log^4L)$. The drift sum has the same or smaller order. Thus the active partial-sum selection is compatible with
+\begin{equation}\label{eq:active-small-transfer-budget}
+                         S|E|\ge L^5
+\end{equation}
+with logarithmic slack, provided the orbit-level main exceptional mass remains $o(|E|/L)$.
+
+
+
+\section{A simultaneous selection of the partial products}\label{sec:logselect}\label{sec:select}
+Put $L=\log(2+N)$ and choose
+\begin{equation}\label{eq:selectionparameters}
+ a=L^{-8.001},\qquad S=4^s,\qquad
+ M=\lceil20L/a\rceil,\qquad m=s+M,\qquad B=4^m.
+\end{equation}
+We use $1\le S\le N$, so $s=O(L)$ and $m=O(L^{9.001})$. The weak and combined products are
+\[
+ Q(x)=\prod_{j=s}^{m-1}w_a(4^jx),\qquad P_k(x)=Q(x)R_k(Bx).
+\]
+All positions between the initial gap and the canonical prefix are active. The weak spectrum satisfies $\deg Q<B/3$, which leaves fixed separation from the nonzero canonical frequencies in the exterior comparison. Each terminating decimal exponent in this section denotes its exact rational value.
+
+Fix a nonnegative $\psi\in C_c^\infty((1/4,1/2))$ with $c_\psi=\int\psi>0$.
+\begin{proposition}[Simultaneous partial-product selection]\label{prop:selection}
+If $E\subset J$ is measurable and $S|E|\ge L^{17.87}$, there are measurable sets $U_-(t)\subset U_+(t)$ in a fixed compact shell $0<z/B<2/3$ whose defining conditions are independent of $k$. For every finite $k$,
+\begin{equation}\label{eq:selectionmass}
+ \int_E\int_{BX\in U_-(t)}\psi(X)P_k(X)P_k(tX)\,dX\,dt
+ \ge c|E|/L.
+\end{equation}
+On the outer set, simultaneously for $0\le l\le m$,
+\begin{equation}\label{eq:logpartial}
+ Q_{\mathrm{high},l}(z)[A_l(z)A_l(tz)]^{-2}
+ \lesssim4^l S L^{4.003}.
+\end{equation}
+Here the high product contains the weak factors on both axes at positions $m-l\le j<m$. Both sets avoid physical integer-pole strips of width comparable to $d=L^{-3}$. The inner conditions persist on the outer set under physical shifts of size $L^{-5.4}$. The weak weights at the original and shifted frequencies have ratio $1+o(1)$.
+\end{proposition}
+
+\subsection{One-coordinate tests and exact centering}
+For a test $F$ with absolutely summable Fourier coefficients, Proposition~\ref{prop:mix} gives
+\begin{align}
+ &\int_E\int h(t,x)P_k(x)P_k(tx)F(x)\,dx\,dt\notag\\
+ &\qquad=\int_E\int h(t,x)P_k(x)F(x)\,dx\,dt
+ +O_h\big(S^{-1}\log(2+S)\|F\|_{\mathcal A}\big).
+ \label{eq:coordinatetransfer}
+\end{align}
+For a test on the other axis use $y=tx$ and the reciprocal slope chart. With $F=1$, the two-coordinate zero-mode comparison gives
+\begin{equation}\label{eq:totaltilted}
+ \int_E\int\psi(X)P_k(X)P_k(tX)\,dX\,dt
+ =c_\psi|E|+O(S^{-1}L).
+\end{equation}
+A nonnegative one-coordinate test in the surviving integral is bounded by $C|E|$ times its full-circle integral against $P_k$.
+
+Use the moderate regularization $\zeta=L^{-22}$ in $Y=\log(w_a/w_\zeta)$. Approximate $Y$ by a real trigonometric polynomial $Y_H$ of degree $H_*=\lceil L^{14}\rceil$. The geometric Fourier series gives
+\[
+ \|Y-Y_H\|_{\mathcal A}\le C\exp(-cL^3).
+\]
+Derive its conditional drift and variance after truncation,
+\[
+ k_H=\mathcal P_4(w_aY_H),\qquad
+ D_j=Y_H(4^jx)-k_H(4^{j+1}x),\qquad
+ v_H=\mathcal P_4(w_aY_H^2)-k_H^2.
+\]
+Thus conditional centering is exact and $v_H\ge0$. The preceding weighted Wiener estimates give
+\[
+ \|k_H\|_{\mathcal A}\lesssim a\log L+e^{-cL^3},\qquad
+ \|v_H\|_{\mathcal A}\lesssim a\log^2L+e^{-cL^3}.
+\]
+For the drift first moment use the true nonnegative entropy $k$, with the displayed exponentially small approximation error.
+
+\subsection{The active likelihood ratios}
+The pointwise dyadic maximal majorant remains
+\begin{equation}\label{eq:dyadicmax}
+ \max_{I\,\mathrm{initial}}\left|\sum_{j\in I}D_j\right|^2
+ \le C\log(2M)\sum_{I\,\mathrm{dyadic}}
+                  \left|\sum_{j\in I}D_j\right|^2.
+\end{equation}
+It controls every interval sum with another absolute constant. Its circle expectation is $O(\log^2(2M)Ma^{5/4})$ by orthogonality. Transfer its entire nonnegative main term using \eqref{eq:coordinatetransfer}. To estimate the angular error, expand the squared sums and use the centered spectral gaps from the preceding section. Only $O((\log S+\log L)^2)$ low-slot pairs require the original Wiener estimate. The conditional variances have total Wiener norm $O(Ma\log^2L)$, and the higher centered terms have arbitrarily small total error. Consequently the error is
+\begin{equation}\label{eq:activeerror}
+ O\big(S^{-1}L^3\log^4L\big).
+\end{equation}
+In this step the decomposition into centered squares and cross terms is used only for the error. The surviving one-coordinate main term is still the full nonnegative majorant in \eqref{eq:dyadicmax}.
+
+Here
+\[
+ Ma^{5/4}=O(L^{-1.00025}),
+\]
+so its product with any fixed power of $\log L$ is $o(1/L)$. Chebyshev's inequality for the majorant and Markov's inequality for the nonnegative drift therefore remove only $o(|E|/L)$, under $S|E|\ge L^5$. On the remaining set every active interval has logarithmic likelihood ratio bounded above by an absolute constant. This estimate is uniform in the canonical prefix depth.
+
+We next convert this moderate likelihood into the true cosine quotient. Put $\epsilon=L^{-5.2}$ and let
+\[
+ C_\epsilon(x)=C\epsilon F_{n_\epsilon}(x-1/2),\qquad
+ n_\epsilon=\lfloor(8\epsilon)^{-1}\rfloor,
+\]
+where $F_n=(n+1)^{-1}|\sum_{j=0}^n e(jx)|^2$ is the Fej\'er kernel. Choose the fixed $C$ so that $C_\epsilon\ge1$ within distance $2\epsilon$ of the cosine zero. Rescaling $n_\epsilon$ by a fixed constant if necessary has no effect on the following estimates,
+\[
+ C_\epsilon(x)\lesssim\min(1,\epsilon^2/\operatorname{dist}(x,1/2+\Z)^2),
+ \qquad \|C_\epsilon\|_{\mathcal A}\lesssim1.
+\]
+Under the active branch law its conditional mean against any later marginal is
+\[
+ O(a\epsilon^{1/2}+\epsilon^2).
+\]
+Indeed the branch near the cosine zero contributes
+$(d_1^2+a)\min(1,\epsilon^2/d_1^2)$, where $d_1=\operatorname{dist}(y,\Z)$. Integrating by Lemma~\ref{lem:orbitmass} gives the displayed bound, and the other branches contribute $O(\epsilon^2)$.
+
+The union of the $M$ active pole strips on both axes is bounded by the nonnegative sum of these cutoffs. Its circle main cost is
+\[
+ O\big(|E|M(a\epsilon^{1/2}+\epsilon^2)\big)
+ =O\big(|E|(L^{-1.6}+L^{-1.399})\big)=o(|E|/L).
+\]
+Ordinary one-coordinate transfer of the sum costs $O(S^{-1}LM)=O(S^{-1}L^{10.001})$, also negligible under the proposition's hypothesis. Off these strips,
+\[
+ \sum_{j=s}^{m-1}\left|\log\frac{w_\zeta(4^jX)}{w_0(4^jX)}\right|
+ \lesssim M\zeta\epsilon^{-2}=O(L^{-2.599}),
+\]
+and likewise on the other axis. Thus all true active partial products obey
+\begin{equation}\label{eq:activepartial}
+ \prod_{j\in I}\frac{w_a(4^jX)w_a(4^jtX)}
+ {|\cos(\pi4^jX)\cos(\pi4^jtX)|^2}\lesssim4^{|I|}.
+\end{equation}
+
+\subsection{The total initial-gap cost}
+Retain the exact leading coefficient in the gap moment. Use
+\[
+ F(x)=\frac{2\log2-2\log|1+re(x)|}{\log4},\qquad r=1-B^{-20},
+ \qquad Z=\sum_{j=0}^{s-1}(F(4^jX)+F(4^jtX)).
+\]
+This regularization has mean one and Wiener norm $O(\log B)$. Its Fourier tail after degree $B^{22}$ is negligible. Removing the transverse product gives
+\begin{equation}\label{eq:gaptotal}
+ \int Z\,d\mathcal V_k
+ \le2s c_\psi|E|+C|E|+O(S^{-1}L^{12}),
+ \qquad d\mathcal V_k=\ind_E\psi(X)P_k(X)P_k(tX)\,dX\,dt.
+\end{equation}
+For completeness, write $P_k(x)=P_*(Sx)$ and $q=S/4^j$. Its period mean is computed from
+\[
+ \frac1q\sum_{i=0}^{q-1}F((i+u)/q)
+ =1-\frac{2}{q\log4}\log|1-r^qe(u)|.
+\]
+The absolute integral of the last logarithm against any later product is uniformly bounded by the interval-mass estimate. The period mean is therefore $1+O(4^j/S)$. Replacing a smooth amplitude by its average on periods of length $4^{-j}$ costs $O(4^{-j})$. Summing these errors proves the leading coefficient $2s$, including on the reciprocal chart. The Fourier transfer costs at most $S^{-1}L\cdot s\log B=O(S^{-1}L^{11.001})$, covered by the error displayed above.
+
+Compare \eqref{eq:gaptotal} with \eqref{eq:totaltilted}. A sufficiently large fixed $C_*$ and Markov's inequality leave tilted mass at least $c|E|/(1+s)\gtrsim |E|/L$ on
+\begin{equation}\label{eq:gapupper}
+ Z\le2s+C_*.
+\end{equation}
+The forthcoming lower-prefix conditions remove $o(|E|/L)$ from this selection.
+
+\subsection{Surplus across all partial gap blocks}
+For a fixed integer $D=2^{20}$, define the nonnegative polynomial majorant
+\[
+ g_D(x)=\frac2\pi+\frac4\pi\sum_{n=1}^{D}
+       \frac{(-1)^{n+1}\cos(2\pi nx)}{4n^2-1}
+                         +\frac2{(2D+1)\pi}.
+\]
+The absolute Fourier tail of $|\cos\pi x|$ past $D$ equals the added constant. Consequently $g_D\ge|\cos\pi x|$, $\|g_D\|_{\mathcal A}=4/\pi$, and
+\[
+ \sup_y\frac14\sum_{4x=y}g_D(x)
+ \le\rho:=\frac1{4\sin(\pi/8)}+\frac4{(2D+1)\pi}.
+\]
+Set
+\[
+ b=\frac12+10^{-7},\qquad
+ H=\lceil25.27\log L\rceil,\qquad
+ u=2.001\log_4L,\qquad \kappa=b-\frac12.
+\]
+Partition the entire gap into consecutive blocks of length $H$, followed by a possible shorter final block. Index them by $n=0,1,\ldots$. There are $O(L)$ blocks. No gap slots need be reserved.
+
+For the one-axis true inverse cost $F_0(x)=-2\log_4|\cos\pi x|$, require the following conditions. Every full block $I_n$ must satisfy
+\[
+ \sum_{j\in I_n}F_0(4^jx)\ge bH.
+\]
+Every local initial segment $I_{n,r}$ of every block, including the last incomplete block, must satisfy
+\begin{equation}\label{eq:local-surplus-prefix}
+ \sum_{j\in I_{n,r}}F_0(4^jx)
+ \ge \frac r2-u-n\kappa H/2.
+\end{equation}
+After $n$ full successful blocks and $r$ positions of the next block, these conditions give
+\[
+ \sum_{j<nH+r}F_0(4^jx)
+ \ge nbH+r/2-u-n\kappa H/2
+ \ge\frac{1+\kappa}{2}(nH+r)-u-\frac{\kappa H}{2}.
+\]
+Thus every global initial segment of length $h$ has two-axis cost at least $(1+\kappa)h-2u-\kappa H$. The positive surplus in its slope will also control the sum over stopping depths.
+
+Here are the probability and Fourier costs. On every inactive slot the conditional inverse-branch distribution is uniform. If
+\[
+ (\mathcal L_gf)(y)=\frac14\sum_{4x=y}g_D(x)f(x),
+\]
+then $\mathcal L_g1\le\rho$ and positivity gives $\mathcal L_g^r1\le\rho^r$. Consequently, for every consecutive interval $I$ of inactive slots and every later product law,
+\[
+ \int P_k(x)\prod_{j\in I}g_D(4^jx)\,dx\le\rho^{|I|}.
+\]
+This estimate follows by conditional expectation and does not require a Fourier degree restriction on the product of the $g_D$ factors.
+
+The failure of a full-block condition is dominated by
+\[
+ 4^{bH/2}\prod_{j\in I_n}g_D(4^jx).
+\]
+Its circle expectation is at most $(4^{b/2}\rho)^H$, and its Wiener norm is at most $(4^{b/2}4/\pi)^H$. The elementary bounds
+\[
+ -25.27\log(4^{b/2}\rho)>2.0006,
+ \qquad 25.27\log(4^{b/2}4/\pi)<14.8623
+\]
+may be checked with exact rational bounds. For example, the two quantities lie respectively in $(2.00069143,2.00069144)$ and $(14.86225066,14.86225068)$. Use $\sin(\pi/8)=\sqrt{2-\sqrt2}/2$, Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$, and
+\[
+ \log x=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+R_n,
+ \qquad z=\frac{x-1}{x+1},\qquad
+ |R_n|\le\frac{2|z|^{2n+1}}{(2n+1)(1-z^2)}.
+\]
+Thirty-five and twelve alternating arctangent terms, thirty-place rational radical bounds, and one hundred logarithm terms suffice for the displayed intervals. The block bounds therefore give a total full-block failure cost
+\[
+ O(|E|L^{-1.0006}+S^{-1}L^{16.8623}).
+\]
+The first term includes the union over $O(L)$ full blocks, and the second term includes that union and the angular transfer factor $\log(2+S)=O(L)$.
+
+For a local initial segment the failure of \eqref{eq:local-surplus-prefix} is dominated by
+\[
+ 4^{r/4-(u+n\kappa H/2)/2}
+                 \prod_{j\in I_{n,r}}g_D(4^jx).
+\]
+Its expectation is at most $4^{-(u+n\kappa H/2)/2}(\sqrt2\rho)^r$. Summing first over $r$ and then over $n$ gives at most
+\[
+ \frac{C4^{-u/2}}{1-4^{-\kappa H/4}}
+ =O(L^{-1.0005}).
+\]
+The denominator is bounded below for all sufficiently large $L$, since $\kappa>0$ is fixed. Its total Wiener norm is bounded by
+\[
+ C4^{-u/2}(\sqrt2\,4/\pi)^H\sum_{n\ge0}4^{-n\kappa H/4}
+ \lesssim L^{-1.0005+25.27\log(\sqrt2\,4/\pi)}
+ \lesssim L^{13.8623}.
+\]
+After angular transfer these tests cost $O(S^{-1}L^{14.8623})$. The same calculation applies on the other axis. Hence all full-block and local-prefix conditions can be imposed while removing
+\[
+ o(|E|/L)+O(S^{-1}L^{16.8623}).
+\]
+The hypothesis $S|E|\ge L^{17.87}$ makes the error $o(|E|/L)$.
+
+Intersect with the original exact-coefficient total-gap selection, whose cost is at most $2s+C$. If the lower initial segment has $h$ positions, its two-axis inverse cost is at least $(1+\kappa)h-2u-\kappa H$. The upper part of the gap therefore has cost at most
+\[
+ 2s+C-(1+\kappa)h+2u+\kappa H=(s-h)+s-\kappa h+C+2u+\kappa H.
+\]
+The simultaneous partial-product loss contributed by the entire gap is consequently
+\begin{equation}\label{eq:surplus-gap-loss}
+ 4^{2u+\kappa H}\lesssim L^{4.002+25.27\kappa\log4}<L^{4.003}.
+\end{equation}
+The active likelihood contribution is bounded by an absolute constant. Thus $L^{4.003}$ covers the resulting partial-product loss. More precisely, for $M\le l\le m$ the same calculation gives
+\begin{equation}\label{eq:gap-partial-decay}
+ \frac{Q_t(z)}{A_l(z)^2A_l(tz)^2}
+ \lesssim4^lSL^{4.003}4^{-\kappa(m-l)}.
+\end{equation}
+Here the remaining low initial segment has length $m-l$.
+
+\subsection{Physical poles and translation margins}
+Delete the two physical strips of width $2d$, $d=L^{-3}$, about $z\in\Z$ and $tz\in\Z$. Smooth orbit cutoffs at position $m$ have bounded Wiener norm. Lemma~\ref{lem:orbitmass} and one-coordinate transfer show that these strips cost $O(|E|L^{-3/2}+S^{-1}L)=o(|E|/L)$.
+On their complement every gap cosine has modulus at least $cd/B$. The regularization $1-r=B^{-20}$ in the total gap cost can therefore be removed with total error $o(1)$.
+
+The active partial bound and the surplus gap estimate give \eqref{eq:logpartial}, uniformly over all $l$. To obtain nested selections, take active orbit-zero margins $2\epsilon$ and $\epsilon$, and physical-pole margins $2d$ and $d$. The logarithmic derivative estimate proved in Section~\ref{sec:uniformend} gives $O(d^{-1})$ for every cosine subproduct. Every weak subproduct has logarithmic derivative $O(a^{-1/2})$. Hence shifts of size $L^{-5.4}$ change all relevant logarithmic products by $o(1/L)$, and the orbit-zero conditions persist since $L^{-5.4}=o(\epsilon)$. Choose the outer set using fixed relaxed multiplicative thresholds in \eqref{eq:logpartial}, the refined estimate \eqref{eq:gap-partial-decay}, and the total active likelihood comparison $Q_t\le C W_M$. The same derivative bound preserves all three estimates under the indicated shifts, including the factor $4^{-\kappa(m-l)}$. These thresholds give $U_-$ and $U_+$. Together with \eqref{eq:gapupper}, their retained mass proves Proposition~\ref{prop:selection}.
+
+
+\section{The Salem diagonal and its angular upper comparison}\label{sec:compare}
+We compare the same positive Fourier weight in three places. Its full integral gives the Salem diagonal, its exterior integral is controlled by angular averaging, and a selected part of its interior integral gives the lower bound to be tested against the stopped measure. Keeping the identical weight in all three expressions preserves the coefficient of the main term.
+
+\subsection{A positive radial test with compact Fourier support}
+Fix an even nonnegative nonzero $\widehat\eta\in C_c^\infty((-c_{\rm rad}/8,c_{\rm rad}/8))$, where
+\[
+ 0<c_{\rm rad}<\frac1{10}\min_{t\in J}\ell_t.
+\]
+Let $\eta$ be its inverse Fourier transform and normalize $\phi=\eta^2/\int\eta^2$. Put
+\begin{align*}
+ \omega&=\phi*\phi,\qquad a_B(z)=B^{-1}\omega(z/B),\\
+ V_t(z)&=a_B(z)Q(z/B)Q(tz/B),\qquad D(t)=\int V_t(z)\,dz.
+\end{align*}
+Then $\omega$ is nonnegative, even and Schwartz, has integral one, and
+\[
+ \widehat\omega=(\widehat\phi)^2\ge0,
+ \qquad \operatorname{supp}\widehat\omega\subset[-c_{\rm rad},c_{\rm rad}].
+\]
+Also $\omega$ is strictly positive on every compact interval. Indeed the nonzero real analytic function $\eta$ vanishes only on a discrete set, so $\phi(x)\phi(z-x)>0$ for almost every $x$ at each fixed $z$. The selected shell therefore has the same positive radial lower bound required by the frequency selection.
+
+The compact Fourier support is used in Section~\ref{sec:whole}. It forces an exact intersection of equal-generation hulls in the mixed-depth kernel. The physical radial tails are Schwartz. In the exterior calculation, a shell $|z|\asymp D\gg B$ has rescaled amplitude and every fixed derivative bounded by $C_A(D/B)^{-A}$ after the usual factor $D/B$ is removed. Its error is at most
+\[
+ C_A V_{\rm pk}B^{-1}(D/B)^{-A}\log(2+D).
+\]
+These extra shells sum to the same bandwidth logarithmic bound as the shells below $B$. In translated-rectangle estimates one partitions into intervals of length $B$ and sums their rapidly decreasing radial weights. The unused-mask angular estimate has the same convergent outer tails. Bounds for a descendant multiplier are first applied on the compact selected shell and then the positive row integral is enlarged to the entire line.
+
+Every Fourier coefficient of $Q$ is nonnegative, so $\widehat V_t\ge0$ and $D(t)\ge1$. We write $V_{\rm pk}=Q(0)^2$ for the sum of the coefficients of the two weak products. Their spectra satisfy $\deg Q<B/3$.
+
+\subsection{The diagonal}
+Expand the squared prefix transform in a fixed retained cell. All coefficients $\chi_I(y_w)$ are nonnegative, and integration against $V_t$ makes every cross term nonnegative. The equal-word terms alone give
+\[
+ 4^k\int V_t(z)|S_I(z)|^2\,dz
+                  \ge D(t)\sum_{|w|=k}4^{-k}\chi_I(y_w)^2.
+\]
+For each prefix endpoint the translation average of the unrestricted sum of squared windows is $c_\chi=\int\chi^2$. If $\chi_I(y_w)\ne0$, its full descendant hull lies in the cell once $T$ is sufficiently large, because the window is supported a fixed distance from the cell boundary and that hull has length $O(4^{-k})$. Consequently the prefix mass contributing to discarded cells is bounded by a constant times their terminal mass. Averaging gives
+\begin{equation}\label{eq:matchdiag}
+       M_{\rm good}(\mathbb R)
+           \ge(c_\chi-C\xi)\int_E D(t)\,dt.
+\end{equation}
+The coefficient $c_\chi$ will also occur in the exterior upper estimate.
+
+\subsection{The exterior comparison}
+Fix $0<\lambda<1/32$. We claim that, with the window parameters chosen below,
+\begin{equation}\label{eq:matchext}
+ M_{\rm all}(\{|z|\ge\lambda\})
+   \le c_\chi\int_E D(t)\,dt
+       +C\frac{V_{\rm pk}}B(1+\log(2+B))^2+O(N^{-10}).
+\end{equation}
+Here the logarithm is the bandwidth logarithm. We do not assume that $B$ is a fixed power of $N$.
+
+By \eqref{eq:win}, the prefix factors in the translation average are
+\[
+        4^k|\widehat\mu_{k,t}(4^kz')|^2
+                     =R_k(z')R_k(tz'),\qquad z'=z+w/T.
+\]
+First restrict to $|w|\le U_0$, where $U_0=L^{9.6}$. Take $T$ large enough that these shifts have size at most $\lambda/4$. A smooth function $\eta(z')$ with values in $[0,1]$, zero near zero and one for $|z'|\ge3\lambda/4$, majorizes the original exterior restriction. Decompose it into all shells $|z'|\asymp D$, where $D$ is a power of four. The shells below $B$ have bounded rescaled amplitude seminorms. The shells above $B$ have an arbitrary negative power of $D/B$ in each such seminorm. The boundedly many shells with $D\lesssim1$ have total contribution $O(V_{\rm pk}/B)$ after angular integration. This follows from positivity, periodic mean one, and the fact that $z'$ is bounded away from zero on them.
+
+Negative shells are treated by reflection into the positive coordinate chart. For a shell with $D\ge1$ put $z'=Dx$ and expand the weak masks. A pair of their Fourier indices, say $\alpha,\beta$, contributes the phase
+\[
+ e\left(\frac D B(\alpha+t\beta)x\right)
+       e\left(-\frac w{TB}(\alpha+t\beta)\right),
+                 \qquad |\alpha|,|\beta|<B/3.
+\]
+The second factor has uniformly bounded derivatives on the short-shift range and is absorbed into the smooth amplitude. After taking out the Jacobian factor $D/B$, all derivatives of that amplitude are uniformly bounded. The canonical products have gap $D$. The added horizontal and vertical modulations have magnitude at most $D/3$, so the canonical-zero form of Proposition~\ref{prop:mix} applies. It replaces both canonical products by their zero terms, with angular $L^1$ error
+\[
+                       C\frac D B\frac{\log(2+D)}D
+                              =C\frac{\log(2+D)}B
+\]
+for this pair of weak indices. The estimate is independent of the canonical depth $k$. We establish it on the whole angular chart and then integrate over $E$.
+
+The sum of the weak coefficient products is $V_{\rm pk}$. Summing the displayed errors over the shells therefore gives the error in \eqref{eq:matchext}. More precisely the relevant shell sum is
+\[
+             \sum_{D\ge1}(1+D/B)^{-10}\log(2+D)
+                                \lesssim(1+\log(2+B))^2.
+\]
+After canonical replacement, summing the weak modes recovers the original shifted weight exactly,
+\[
+                 a_B(z'-w/T)
+                    Q((z'-w/T)/B)Q(t(z'-w/T)/B).
+\]
+Its integral against $\eta(z')$ is at most $D(t)$, since $0\le\eta\le1$. Thus integration in the short window shifts contributes at most
+\[
+                D(t)\int_{|w|\le U_0}|\widehat\chi(w)|^2\,dw
+                                  \le c_\chi D(t).
+\]
+This is the exact coefficient needed to match \eqref{eq:matchdiag}.
+
+We record the long-shift bound explicitly. Uniformly over translated intervals $I$ of length $O(B)$,
+\begin{equation}\label{eq:translated-rectangle}
+       \int_I\int_J R_k(u)R_k(tu)\,dt\,du\lesssim B+k+1.
+\end{equation}
+For $|u|\ge1$, integration in $t$ costs a constant, followed by the periodic mean-one integral in $u$. For $|u|\asymp4^{-h}$, $0\le h\le k$, the interval estimate $\int_I R_k\lesssim |I|^{1/2}$ gives a bounded contribution to each shell. It follows by bounding the first $h$ factors by $2^h$ and integrating the remaining periodic mean-one tail. On $|u|\le4^{-k}$ the pointwise estimate $R_k\le2^k$ gives another bounded contribution. These arguments prove \eqref{eq:translated-rectangle} for arbitrary translated $I$.
+
+Let $\mathcal T(U_0)=\int_{|w|>U_0}|\widehat\chi(w)|^2\,dw$. For the Schwartz radial tails, partition the radial line into translated intervals of length $B$ and sum their rapidly decreasing weights. The translated-rectangle bound is uniform in the interval location. The long shifts in the exterior comparison therefore cost at most
+\[
+                C\frac{V_{\rm pk}}B(B+n+1)\mathcal T(U_0).
+\]
+Section~\ref{sec:uniformend} uses a fixed Gevrey window with $\mathcal T(U_0)\le C\exp(-cU_0^{19/20})$ and parameters that make this error $O(N^{-10})$. This completes \eqref{eq:matchext}.
+
+\subsection{The selected frequencies and the terminal multiplier}
+The frequency selection has an internal margin. Write $U_-(t)$ for the stricter selection supplied by Section~\ref{sec:logselect}, and $U_+(t)$ for the same shell with slightly relaxed pole and partial-product bounds. The parameters are chosen so that
+\[
+             z'\in U_-(t),\quad |w|\le1
+                    \quad\Longrightarrow\quad z'-w/T\in U_+(t).
+\]
+The relaxed set retains every partial-product estimate used in Section~\ref{sec:whole}, with an absolute change of its constant. Both sets are contained in $cB<z<CB$ for fixed $0<c<C<2/3$. The weak weights at $z'$ and $z'-w/T$ are comparable there, and the radial weight is bounded below on the compact shell used for selection.
+
+The quantitative selection gives tilted mass at least $c|E|/L$, where $L=\log(2+N)$, provided $S|E|\ge L^{A_1}$ for the absolute constant specified there. In the translation identity restrict to $|w|\le1$ and change variables from $z$ to $z'$. The strong factors remain exactly $R_k(z')R_k(tz')$. Only the weak weights and the defining inequalities of the selection are shifted. Since $\widehat\chi$ has positive squared mass near zero, this proves
+\begin{equation}\label{eq:lowerU}
+                M_{\rm all}(U_+)\ge c|E|/L.
+\end{equation}
+This argument uses the strong products at their exact frequency $z'$ throughout the change of variables.
+
+For the terminal comparison, \eqref{eq:win} gives the exact expression
+\begin{align*}
+ &\mathbb E_\tau\sum_{I\ {\rm all}}
+                |H_I(z)-\Psi(z)S_I(z)|^2\\
+ &\quad=\int|\widehat\chi(w)|^2
+       |\widehat\mu_{k,t}(4^kz')|^2
+                         |\Psi(z')-\Psi(z)|^2\,dw.
+\end{align*}
+On the enlarged pole complement the logarithmic derivative of the complex multiplier $\Psi$ is $O(1+d^{-1})$. The factors beyond position $m$ have summable derivatives on this compact shell, and its terminal sinc is bounded away from zero when $B4^{-(n-k)}=o(1)$. Thus for $|w|\le U_0$,
+\[
+              \left|\frac{\Psi(z')}{\Psi(z)}-1\right|
+                      \le C(1+d^{-1})U_0/T=:\epsilon_T.
+\]
+It follows that
+\begin{align}
+ &\int_E\mathbb E_{j,\tau}4^k\sum_{I\ {\rm all}}
+       \int_{U_+(t)}V_t(z)
+          \frac{|H_I(z)-\Psi(z)S_I(z)|^2}{|\Psi(z)|^2}\,dz\,dt
+       \notag\\[-1mm]
+ &\hspace{28mm}\le C\epsilon_T^2M_{\rm all}(U_+)+O(N^{-10}).
+                                                        \label{eq:move}
+\end{align}
+For completeness, set $W_* =\sup_{t,z\in U_+(t)}Q(z/B)Q(tz/B)/|\Psi(z)|^2$. Since $Q(z/B)Q(tz/B)\ge a^{2M}$, the long-shift error in this last calculation is bounded by
+\[
+ C\frac{V_{\rm pk}}B(B+n+1)
+                       (1+W_*a^{-2M})\mathcal T(U_0).
+\]
+The choices in Section~\ref{sec:uniformend} make this $O(N^{-10})$ as well. This records the reciprocal cost before applying the rapid Fourier decay of the window.
+
+\subsection{Passing from all cells to retained cells}
+The discarded-cell expression $M_{\rm all}-M_{\rm good}$ is a nonnegative measure in frequency. Since $U_+(t)\subset\{|z|\ge\lambda\}$, it is bounded on $U_+$ by its exterior mass. Express the retained exterior mass as its full mass minus its central mass, and combine \eqref{eq:matchdiag} and \eqref{eq:matchext}. We obtain
+\begin{align}
+ M_{\rm all}(U_+)-M_{\rm good}(U_+)
+ &\lesssim \xi\int_E D(t)\,dt
+        +\frac{V_{\rm pk}}B(1+\log(2+B))^2
+        \notag\\
+ &\quad+M_{\rm good}(\{|z|<\lambda\})+O(N^{-10}).
+                                                       \label{eq:massloss}
+\end{align}
+The central term is estimated in Section~\ref{sec:whole} using the frozen density and the whole stopped-subtree residuals. Its weight has the small prefactor $V_{\rm pk}/B$. The same section supplies the terminal upper estimate on $U_+$ that will be compared with \eqref{eq:lowerU}.
+
+
+
+
+\section{The Fourier contribution of whole stopped subtrees}\label{sec:whole}
+We now estimate the Fourier transform of the terminal counting density on the retained grid cells. The estimate uses the signed measure below each first mark. A first mark determines both the location of its hull and the common distribution of all subsequent digits. Keeping this distribution in the calculation is essential to the partial-product cancellation.
+
+Throughout this section put $L=\log(2+N)$ and use
+\[
+ a=L^{-8.001},\qquad \xi=L^{-1.001},\qquad
+ n=\left\lfloor\frac{c\xi N}{\log(2+K)}\right\rfloor,
+ \qquad T=4^q\asymp L^{15}.
+\]
+Let $B=4^m$, $S=4^s$, and assume $S\ge2T$. The active weak block has length $O(L^{9.001})$, so $m=O(L^{9.001})$ in the range $S\le N$. Average uniformly over integers $j\in[n/4,n/2]$ and put $k=j+q$. In particular $k+m<n$ for large $N$.
+
+Write
+\[
+ Q_t(z)=Q(z/B)Q(tz/B),\qquad V_t(z)=a_B(z)Q_t(z).
+\]
+The selected frequency set $U(t)$ lies in a fixed shell $cB<z<CB$. We use its partial-product estimate in the form
+\begin{equation}\label{eq:partial-spatial}
+ \frac{Q_{\mathrm{high},l}(z)}{A_l(z)^2A_l(tz)^2}
+                       \le C4^l S L^{4.003},\qquad 0\le l\le m.
+\end{equation}
+Here $Q_{\mathrm{high},l}$ consists of the weak positions $i\ge m-l$ on both axes. The estimate is the assertion of \eqref{eq:logpartial}, with the numerical exponent furnished by the quantitative selection. It holds on a slightly enlarged selection for the short window shifts. Its full case implies
+\begin{equation}\label{eq:fullinverse-spatial}
+                    \frac{Q_t(z)}{|\Psi(z)|^2}
+                             \le C BS L^{4.003},\qquad z\in U(t).
+\end{equation}
+The additional cosine factors after position $m$ have a product bounded below on the compact shell, and the terminal sinc tends uniformly to one there. These observations explain the passage from the full partial product to $\Psi$.
+
+\subsection{The exact signed decomposition}
+Recall the prefix-free family $\mathscr P$ and the frozen density $g_t$ from Section~\ref{sec:stopnew}. For every marked word $w$ of length $r$, subtract its uniform hull measure from its terminal descendant measure. Denote this signed measure by $\nu_w$. Its mass is zero and its total variation is at most $2\cdot4^{-r}$. Set
+\[
+ \nu_r=\sum_{w\in\mathscr P_r}\nu_w,\qquad
+ p_r=4^{-r}\#\mathscr P_r.
+\]
+The full density has the exact decomposition
+\begin{equation}\label{eq:signeddecomposition}
+                      f_{n,t}(x)\,dx=g_t(x)\,dx+\sum_{r=1}^n\nu_r.
+\end{equation}
+All descendants of a first marked word remain together in $\nu_w$. Lemma~\ref{lem:goodcells} shows that on a retained generation-$j$ cell, $\chi_I\nu_r=0$ whenever $r\le j$. Thus
+\begin{equation}\label{eq:Hdecomposition}
+ H_I(z)=\widehat{\chi_Ig_t}(4^kz)
+                 +\sum_{r>j}\widehat{\chi_I\nu_r}(4^kz)
+\end{equation}
+on every retained cell.
+
+For $l=r-k$ define the exponential sum
+\[
+ P_r(z')=4^{-r}\sum_{w\in\mathscr P_r}e(-4^kz'y_w).
+\]
+Let $h_t=\ell_t^{-1}\ind_{[0,\ell_t]}$ be the uniform density on the root hull. Self-similarity gives
+\begin{equation}\label{eq:conditional-residual}
+ \widehat\nu_r(4^kz')
+ =P_r(z')\left(\widehat f_{n-r,t}(4^{-l}z')
+                         -\widehat h_t(4^{-l}z')\right).
+\end{equation}
+Let $C_l(z)=\widehat\mu_{l,t}(z)$. The intervening characteristic function $M_{l,M}$ is the polynomial product of digit factors from positions $l+1$ through $M$, so $C_M=C_lM_{l,M}$ everywhere. On the selected set no denominator vanishes. For $l\ge0$ the terminal factors satisfy the exact cancellation
+\begin{equation}\label{eq:conditional-cancel}
+ \left|\frac{\widehat f_{n-r,t}(4^{-l}z')}{\Psi(z')}\right|
+                         =\frac1{A_l(z')A_l(tz')}.
+\end{equation}
+For $l<0$ the modulus of the same quotient is at most one. Indeed the numerator is $\Psi(z')$ times the Fourier transform of the additional $k-r$ prefix digits. These statements follow from the finite convolution identity before any estimates of the exponential sums are made.
+
+\subsection{An equal-depth row estimate}
+The following estimate records the interaction between the unused weak weight and the geometry of the first marks. Put
+\[
+ Q_{\mathrm{low},l}(z)=Q_t(z)/Q_{\mathrm{high},l}(z),\qquad
+ D_l(t)=\int a_B(z)Q_{\mathrm{low},l}(z)\,dz.
+\]
+For $0\le l\le m$, the Fourier frequencies of $Q_{\mathrm{low},l}$ have magnitude at most $C4^{-l}$. Its coefficients are nonnegative and their sum is at most $CB4^{-l}$. To see the last bound, bound each remaining one-axis mask at zero by two and count the remaining positions. The two axes give at most $4^{m-l}$, with omissions only decreasing this upper bound.
+
+For every real $v$,
+\begin{equation}\label{eq:weighted-row}
+ 4^k\int a_B(z)Q_{\mathrm{low},l}(z)
+                  |P_r(z+v)|^2\,dz
+        \le CK4^{-l}p_r(t)(1+D_l(t)).
+\end{equation}
+Here and below repeated endpoints are counted with their symbolic multiplicities. To prove the estimate, expand the square and use the Fourier kernel of $a_BQ_{\mathrm{low},l}$. The scaled endpoints $4^ky_w$ have at most $CK$ elements in each interval of length $4^{-l}$, by Lemma~\ref{lem:frozen}. The kernel has absolute value at most $D_l(t)$ at every argument. This bounds the interaction with the bounded number of neighboring intervals.
+
+For the other intervals use the Fourier support and coefficient bound of the low mask. Schwartz decay of $\widehat a_B(d)=\widehat\omega(Bd)$ gives, at distance comparable to $h4^{-l}$ beyond that support,
+\[
+ C_M B4^{-l}(1+B4^{-l}h)^{-M}.
+\]
+The sum over these intervals is bounded, since $B4^{-l}\ge1$. The row sum is therefore $CK(1+D_l(t))$. Finally,
+\[
+             4^k4^{-2r}\#\mathscr P_r=4^{-l}p_r(t),
+\]
+which proves \eqref{eq:weighted-row}. The shift $v$ contributes only unit phases in the expanded square and has no effect on the row estimate.
+
+We also need its unweighted version, valid for every integer $l$,
+\begin{equation}\label{eq:unweighted-row}
+ 4^k\int a_B(z)|P_r(z+v)|^2\,dz
+                 \le CK(4^{-l}+B^{-1})p_r(t).
+\end{equation}
+The proof is the same count with kernel width $B^{-1}$. There are at most $CK(1+4^l/B)$ neighbors at this width. When $l<0$, the full weak mask can also be used in \eqref{eq:weighted-row}, with its prefactor replaced by $CK4^{-l}p_r(t)(1+D_0(t))$. Its frequencies lie in a fixed bounded interval, while the endpoint spacing scale is at least one.
+
+\subsection{All unused masks are controlled by a single integral}
+The integrals $D_l(t)$ are ordered in a way that avoids a loss from summing the number of weak positions. Each omitted mask has constant Fourier coefficient one and nonnegative remaining coefficients. Inserting it increases every coefficient of the Fourier expansion. This remains true when frequencies from the two axes coincide. Since $\widehat a_B\ge0$, coefficientwise domination gives
+\begin{equation}\label{eq:Dmonotone}
+                          0\le D_l(t)\le D_0(t)
+\end{equation}
+for all $t$ and $l$. A translated weak mask has the same coefficient magnitudes with additional phases. The triangle inequality in its Fourier kernel preserves the unshifted bound. We next estimate the single integral $D_0$.
+
+\begin{lemma}[The angular integral of the full weak weight]\label{lem:unusedangular}
+For every measurable $E\subset J$,
+\begin{equation}\label{eq:D0angular}
+ \int_E D_0(t)\,dt
+ \le C|E|+\frac C S\big(a^{-1}+(1+\log(2+S))^2\big)
+ \le C|E|+CS^{-1}L^{12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\alpha=\log_4(2-a)<1/2$ and write $Q(X)=Q_*(SX)$. The initial-factor proof of Lemma~\ref{lem:orbitmass}, now using the peak $2-a$, gives
+\[
+ \int_IQ_*(x)\,dx\lesssim |I|^{1-\alpha}
+ \qquad(|I|\le1)
+\]
+with an absolute constant. The proof is uniform in the finite length of the product, including intervals below its last period.
+
+Change variables $u=SX$ in the defining integral for $D_0$. First treat $|u|\le1$, enlarging the angular integral to all of $J$ by positivity. On a dyadic shell $|u|\asymp r\le1$, the preceding interval estimate gives
+\[
+ \int_J Q_*(tu)\,dt\lesssim r^{-\alpha},\qquad
+ \int_{|u|\asymp r}Q_*(u)\,du\lesssim r^{1-\alpha}.
+\]
+Consequently the shell costs $Cr^{1-2\alpha}/S$. Its sum is $O((aS)^{-1})$, since $1-2\alpha\asymp a$.
+
+For $1\lesssim|u|$, decompose into smooth shells $|u|\asymp D$, where $D$ is a power of four. Reflection handles the negative shells. On putting $u=Dx$, both products have gap $D$. The smooth amplitude has size $D/S$ and, after division by that factor, uniformly bounded derivatives. The two-coordinate zero-term version of Proposition~\ref{prop:mix} therefore replaces the products by one with angular $L^1$ error at most $C\log(2+D)/S$. Its main term is a nonnegative radial integral independent of $t$, with total bounded by an absolute constant after summing shells. Restricting it to $E$ costs $C|E|$. The errors below $S$ sum to $CS^{-1}(1+\log(2+S))^2$. The larger shells have a rapidly decreasing factor in $D/S$ from the Schwartz radial weight and give the same bound.
+
+This proves the first inequality. The second follows from $a^{-1}=L^{8.001}$ and $S\le N$. The weight $a_B(z)\,dz=\omega(X)\,dX$ is a fixed smooth Schwartz weight. Its outer-shell derivatives give the summable tail factors used above.
+\end{proof}
+
+A translated weak mask has the same nonnegative coefficient magnitudes with additional unit phases. Taking absolute values in its kernel expansion preserves the unshifted bound, so the row calculation is also uniform under these translations.
+
+\subsection{The frozen term on separated shells}
+Let $G_I(z)=\widehat{\chi_Ig_t}(4^kz)$. Enlarge its positive squared integral from the retained cells to all cells. The window identity and Plancherel yield
+\begin{equation}\label{eq:frozen-shells}
+ \mathbb E_j\mathbb E_\tau4^k\sum_{I\ \mathrm{all}}
+                  \int_{cB<z<CB}|G_I(z)|^2\,dz
+                           \lesssim \frac{\|g_t\|_2^2}{n}.
+\end{equation}
+For completeness, fix $w$ in the window identity with $|w|\le cBT/2$. After the substitution $\zeta=4^k(z+w/T)$, the intervals of $\zeta$ obtained as $j$ varies are contained in annuli with bounded overlap. The sum of the squared Fourier integrals is bounded by a constant times $\|g_t\|_2^2$. The average over $j$ divides this bound by a quantity comparable to $n$.
+
+For $|w|>cBT/2$ use global Plancherel at each $j$. The Gevrey decay of $\widehat\chi$ makes the remaining $w$ integral smaller than any required negative power of $N$. The bandwidth in the present parameters grows faster than every fixed power of $N$, so this also fits the right side of \eqref{eq:frozen-shells}.
+
+By \eqref{eq:fullinverse-spatial} and $a_B\lesssim B^{-1}$, the weight $V_t/|\Psi|^2$ is bounded by $CSL^{4.003}$ on $U(t)$. Lemma~\ref{lem:frozen} therefore gives the frozen contribution
+\begin{equation}\label{eq:frozen-contribution}
+ \int_E\mathbb E_j\mathbb E_\tau4^k\sum_{I\ \mathrm{good}}
+          \int_{U(t)}V_t(z)\frac{|G_I(z)|^2}{|\Psi(z)|^2}\,dz\,dt
+                         \le C\frac{KSL^{4.003}}n|E|.
+\end{equation}
+
+\subsection{The positive descendants before the test generation}
+For $j<r<k$, the exact descendant quotient has modulus at most one. The full weak-weight row bound therefore gives $CKT p_r(t)(1+D_0(t))$ for each depth. There are at most $q$ such depths and a fixed $r$ occurs for at most $q$ middle generations. Their combined cost is
+\[
+ CK Tq^2\frac\xi n\int_E(1+D_0(t))\,dt.
+\]
+Since $T\le S$ and $q=O(\log L)$, this is bounded by $CKS(\xi/n)\log^2L\,|E|$ under the selection hypothesis.
+\subsection{Summing all active stopping depths at once}
+Put $M=m-s$. Define the canonical active weight
+\[
+ W_M(z)=\prod_{i=1}^M w_0(z/4^i)w_0(tz/4^i)
+                         =4^M|C_M(z)|^2,
+\]
+where $C_l$ is the complex characteristic function of the first $l$ digit positions in the descendant variable. The active likelihood selection gives
+\[
+ Q_t(z)\le C W_M(z)\qquad(z\in U(t)).
+\]
+This comparison is made for the entire positive squared sum. Thus it avoids replacing the weight separately inside complex cross terms.
+
+Fix $j$, $k=j+q$, and let $P_r(z)=4^{-r}\sum_{w\in\mathscr P_r}e(-4^kzy_w)$. For $0\le l\le M$, the positive descendant quotient equals $P_{k+l}(z)/C_l(z)$. Let $M_{l,M}=C_M/C_l$ be the characteristic function of the intervening digits. Then
+\begin{equation}\label{eq:active-common-depth}
+ W_M(z)\left|\sum_{l=0}^M\frac{P_{k+l}(z)}{C_l(z)}\right|^2
+ =4^M\left|\sum_{l=0}^M P_{k+l}(z)M_{l,M}(z)\right|^2.
+\end{equation}
+The numerator on the right is the characteristic function of the first-mark mass in this depth range, descended to the common generation $k+M$.
+
+For $h\le M$ put
+\[
+ W_{h,M}(z)=4^{M-h}|M_{h,M}(z)|^2,
+ \qquad D^{\rm can}_h(t)=\int a_B(z)W_{h,M}(z)\,dz.
+\]
+Its nonnegative Fourier coefficients are supported in
+\[
+ [-\ell_t(4^{-h}-4^{-M}),\ell_t(4^{-h}-4^{-M})].
+\]
+Consequently the Fourier kernel of $a_BW_{h,M}$ is nonnegative and is supported in
+\[
+ [-\ell_t4^{-h},\ell_t4^{-h}],
+\]
+with a strict margin, because $c_{\rm rad}/B<\ell_t4^{-M}$ follows from $B=S4^M$ and $S\ge1$. Its absolute value is at most $D^{\rm can}_h(t)$, which in turn is at most $D^{\rm can}_0(t)$ by coefficientwise domination.
+
+Expand the right side of \eqref{eq:active-common-depth} and assign each pair of stopping depths $r\le r'$ to the later first-mark word $v\in\mathscr P_{r'}$. Write $h=r'-k$. Descending a coarser marked word $w\in\mathscr P_r$ to generation $r'$ produces words $w\alpha$ of mass $4^{-r'}$. The prefix-free property makes these generation-$r'$ symbolic words disjoint as $r$ and $w$ vary. After factoring the common tail from generation $r'$ to $k+M$, the normalized contribution of the pair is
+\[
+ 4^{-r'}\sum_{v\in\mathscr P_{r'}}\sum_{w,\alpha}
+ \widehat{a_BW_{h,M}}\big(4^k(y_{w\alpha}-y_v)\big).
+\]
+The normalization is exact,
+\[
+ 4^{k+M}4^{-(M-h)}4^{-2r'}=4^{-r'}.
+\]
+A nonzero kernel term implies $|y_{w\alpha}-y_v|<\ell_t4^{-r'}$, so the equal-generation hulls $I_{w\alpha}$ and $I_v$ intersect. The parent of $v$ is unmarked. Therefore all generation-$r'$ hulls intersecting $I_v$, including descendants of old marked words, have at most $CK$ possible symbolic labels. More explicitly, $F_{r'-1,t}<2K$ on the parent hull of $v$, so $F_{r',t}\le4F_{r'-1,t}<8K$ at both endpoints of $I_v$. Any equal-length hull intersecting $I_v$ contains one of those endpoints. This gives at most $16K$ labels. Thus, summing every coarser stopping depth before estimating gives
+\begin{equation}\label{eq:active-group-row}
+ 4^{k+M}\int a_B(z)
+   \left|\sum_{l=0}^M P_{k+l}(z)M_{l,M}(z)\right|^2dz
+ \le CK D^{\rm can}_0(t)\sum_{r=k}^{k+M}p_r(t).
+\end{equation}
+The symmetric half of the square changes only the absolute constant.
+
+Use the window identity for the entire positive descendant group. On short window shifts, move the denominator and weak weight to their shifted argument and use the selected total-active likelihood comparison. The radial weight is comparable on the compact selected shell. Extend the resulting positive squared integral to the entire line and apply \eqref{eq:active-common-depth}--\eqref{eq:active-group-row}. The long shifts are negligible by the existing Gevrey calculation. Averaging $j$ makes each fixed stopping depth occur at most $M+1$ times. Hence the total active positive-descendant cost is
+\begin{equation}\label{eq:active-group-total}
+ CK\frac{M\xi}{n}\int_E D^{\rm can}_0(t)\,dt+O(N^{-10}).
+\end{equation}
+There is no factor $S$ in this bound and only one occurrence factor $M$.
+
+For completeness, the canonical angular integral satisfies
+\[
+ \int_E D^{\rm can}_0(t)\,dt
+ \le C|E|+\frac C S\big(M+1+\log^2(2+S)\big).
+\]
+On $|SX|<1$, the canonical interval estimate has exponent $1/2$. Each radial shell through depth $M$ therefore costs $O(S^{-1})$, and the remaining shells together cost $O(S^{-1})$ by the finite product peak. The shells $|SX|\ge1$ use the existing transverse comparison; their errors sum to $O(S^{-1}\log^2(2+S))$. The Schwartz radial tails add only a convergent sum. Under the current condition $S|E|\ge L^{17.87}$, $M=O(L^{9.001})$ gives $\int_ED^{\rm can}_0\lesssim|E|$. Also $M\lesssim S$, so \eqref{eq:active-group-total} is at most $CKS(\xi/n)|E|$.
+
+
+\subsection{Retained surplus gives geometric decay in the gap depths}
+For $M<l\le m$, put $h=m-l$. The strengthened selection gives
+\[
+ \frac{Q_t(z)}{A_l(z)^2A_l(tz)^2}
+ \lesssim4^lSL^{4.003}4^{-\kappa h},
+ \qquad \kappa=10^{-7}.
+\]
+All weak factors are already in the high part, so the remaining low weight equals one. The unweighted row bound cancels $4^l$. After the window average the positive descendant level costs
+\[
+ CKS L^{4.003}4^{-\kappa h}p_r(t).
+\]
+Set $\theta=4^{-\kappa/2}<1$. Cauchy--Schwarz with weights $\theta^h$ bounds the squared sum by a constant times the sum of the squared levels multiplied by $\theta^{-h}$. The residual level weight is still $\theta^h$. At a fixed stopping depth $r$, the value $h=m-r+j+q$ changes by one with $j$. Thus its occurrence sum is bounded by $(1-\theta)^{-1}$. Reordering gives total gap cost
+\begin{equation}\label{eq:gap-depth-total}
+ C_\kappa KS L^{4.003}\frac\xi n|E|.
+\end{equation}
+Both constants are finite because $\kappa$ is fixed. This estimate costs no power equal to the number of gap positions.
+
+\subsection{Geometric summation of the uniform hulls}
+Keep the extra sinc factor in the negative uniform-hull term. For every $l=r-k\le m$, its level bound is
+\[
+ CKS L^{4.003}p_r(t)(B4^{-l}+1)\min(1,4^l/B)^2.
+\]
+With $x=B4^{-l}\ge1$, $(x+1)x^{-2}\le2x^{-1}$. Thus the bound is
+\[
+ CKS L^{4.003}4^{l-m}p_r(t).
+\]
+Weighted Cauchy--Schwarz with weights $2^{l-m}$ and the same reordering in $j$ sum these terms geometrically. Their total cost is
+\begin{equation}\label{eq:hull-depth-total}
+ CKS L^{4.003}\frac\xi n|E|.
+\end{equation}
+The terms after $k+m$ are retained as signed differences and are treated below.
+
+All statements in these subsections use the window identity on a whole positive squared group, after enlarging the retained-cell sum to all cells. On the short shifts one moves the denominator and weak factors to their exact shifted arguments using the selection margins. Long shifts may be estimated level by level with the unweighted row bound and polynomially many Cauchy--Schwarz terms. Their additional factors have logarithm $O(L^{9.001}\log L)$ and are absorbed by $\exp(-cL^{9.12})$. The endpoint counts make these estimates independent of the exponentially large middle frequency $4^k$.
+
+\subsection{Quadratic cancellation beyond the bandwidth}
+For $r>k+m$ we keep the positive and negative multipliers together. Both $f_{d,t}$ and $h_t$ have mass one, support in $[0,\ell_t]$, and barycenter $\ell_t/2$. Subtracting the constant and linear terms of the exponential gives
+\begin{equation}\label{eq:quadratic-residual}
+             |\widehat f_{d,t}(u)-\widehat h_t(u)|
+                                      \le C\min(1,|u|^2).
+\end{equation}
+This bound is uniform in $d$ and $t$.
+
+Apply the window identity to the full signed residual. On the selected shell, equation~\eqref{eq:quadratic-residual} bounds its squared multiplier at $z'=z+w/T$ by $C4^{-4l}(B+|w|/T)^4$. Keep the denominator at its original argument $z$ and use \eqref{eq:fullinverse-spatial}. Then \eqref{eq:unweighted-row} bounds the entire integral by
+\[
+ CKS L^{4.003}(B4^{-l}+1)4^{-4(l-m)}p_r(t)
+            \int|\widehat\chi(w)|^2(1+|w|/(BT))^4\,dw.
+\]
+The last integral is bounded and $B4^{-l}<1$. We have proved
+\begin{equation}\label{eq:distant-level}
+ \mathbb E_\tau4^k\sum_{I\ \mathrm{good}}
+  \int_{U(t)}V_t(z)
+      \frac{|\widehat{\chi_I\nu_r}(4^kz)|^2}{|\Psi(z)|^2}\,dz
+                  \le CKS L^{4.003}4^{-4(l-m)}p_r(t).
+\end{equation}
+The estimate includes all $w$ and all depths after $k+m$.
+
+Put $h=r-k-m\ge1$. At each cell and frequency, Cauchy--Schwarz with weights $2^{-h}$ gives
+\[
+ \left|\sum_{h\ge1}R_h\right|^2
+                  \le\left(\sum_{h\ge1}2^{-h}\right)
+                         \sum_{h\ge1}2^h|R_h|^2.
+\]
+After \eqref{eq:distant-level}, the level weight is $2^h4^{-4h}=128^{-h}$. For a fixed depth $r$, different middle generations $j$ give different positive integers $h$. Their weights have bounded sum. Reordering the finite sums and using $\sum_rp_r(t)\lesssim\xi$ therefore bounds all distant residuals by
+\begin{equation}\label{eq:distant-total}
+                         CKSL^{4.003}\frac\xi n|E|.
+\end{equation}
+This is the point at which the barycenter cancellation removes a separate cutoff at a much larger depth.
+
+\subsection{Combining the depth groups}
+The frozen contribution is $CKSL^{4.003}|E|/n$. Since $\xi=L^{-1.001}$,
+\[
+ n^{-1}\lesssim L^{2.001}/N,\qquad \xi/n\lesssim L/N.
+\]
+It therefore costs at most $(CKS/N)L^{6.004}|E|$. The positive active group is bounded by $CKM(\xi/n)|E|$. Here $M\lesssim S$ follows from $S|E|\ge L^{17.87}$ and $|E|\le1$, so this costs at most $(CKS/N)L|E|$.
+
+The before-$k$ group costs at most $(CKS/N)L\log^2L\,|E|$. The positive gap terms, the uniform hull terms and the distant signed terms each cost at most $(CKS/N)L^{5.003}|E|$. Applying the fixed finite-term squared inequality to these groups in \eqref{eq:Hdecomposition} gives
+\begin{equation}\label{eq:subtreebound}
+ \int_E\mathbb E_j\mathbb E_\tau4^k\sum_{I\ \mathrm{good}}
+ \int_{U(t)}V_t(z)\frac{|H_I(z)|^2}{|\Psi(z)|^2}\,dz\,dt
+ \le C\frac{KS}{N}L^{6.01}|E|+O(N^{-10}).
+\end{equation}
+The exponent $6.01$ covers all these contributions with a fixed positive margin. The dominant term is now the frozen density.
+
+\subsection{The central frequency band}
+We finally record the bound needed to compare the retained-cell Salem diagonal with the exterior-frequency integral. For a fixed small $\lambda>0$,
+\begin{equation}\label{eq:centralbound}
+                     M_{\mathrm{good}}(|z|<\lambda)
+                             \lesssim\frac{KV_{\rm pk}}B|E|.
+\end{equation}
+On this band $|\Psi(z)|\gtrsim1$ and $V_t(z)\lesssim V_{\rm pk}/B$. The frozen term is bounded by $CK$ before this last factor, using the window identity and global Plancherel. For $j<r\le k$, use the unweighted row estimate at bandwidth one and bound the two conditional multipliers by one. Its level cost is $CKT p_r(t)$. There are only $q$ such depths, and reordering as above gives a total $CKTq^2\xi/n$.
+
+For $r>k$, equation~\eqref{eq:quadratic-residual} gives the geometric factor $4^{-4(r-k)}$ at bandwidth one. All window shifts are handled by the same fourth-moment calculation as before. Weighted Cauchy--Schwarz and the reordered sum give $CK\xi/n$. Thus the terminal transforms $H_I$ have total central cost
+\[
+                      CK\left(1+Tq^2\frac\xi n\right)|E|
+                                      \lesssim CK|E|.
+\]
+Here $Tq^2\xi/n\lesssim L^{16}(\log L)^2/N=o(1)$.
+
+It remains to pass from $H_I$ to $S_I$. The prefix hull has width $O(4^{-k})$, while $\|\chi_I'\|_\infty\lesssim4^j$. Conditional convolution therefore gives, on the retained cells,
+\[
+                        |H_I(z)-\Psi(z)S_I(z)|
+                                     \le CT^{-1}\mu_t(I),
+                 \qquad \mu_t=f_{n,t}(x)\,dx.
+\]
+The interior support of $\chi$ ensures that every contributing prefix hull is contained in $I$ once $T$ is large. This justifies charging its prefix mass to $\mu_t(I)$. On retained cells $\mu_t(I)\le C K4^{-j}$, and their total mass is at most one. Hence
+\[
+                   4^k\sum_{I\ \mathrm{good}}\mu_t(I)^2
+                                                \le CKT.
+\]
+The squared movement error costs $CK/T$. Combining this with the preceding central estimate, dividing by the lower bound for $|\Psi|^2$, and multiplying by $V_{\rm pk}/B$ proves \eqref{eq:centralbound}.
+
+
+
+
+\section{Uniform parameters and the logarithmic conclusion}\label{sec:uniformend}\label{sec:end}
+The preceding refinements reduce both the partial-product loss and the Fourier complexity of the selection. We give the resulting ledger explicitly. All finite decimal exponents below are exact rational numbers. Their small positive margins are used only asymptotically, and no claim of effective numerical constants is made.
+
+\subsection{The peak and the bandwidth}
+Put $L=\log(2+N)$, $a=L^{-8.001}$, $\xi=L^{-1.001}$ and
+\[
+ M=\lceil20L/a\rceil,\qquad m=s+M,\qquad B=4^m,
+ \qquad T=4^q\asymp L^{15}.
+\]
+There are no unused upper positions. For $1\le S=4^s\le N$, we have $m=O(L^{9.001})$. The two-axis weak peak satisfies
+\begin{equation}\label{eq:unipeak}
+ \frac{V_{\rm pk}}B
+ =S^{-1}(1-a/2)^{2M}\le S^{-1}e^{-20L}.
+\end{equation}
+Take the spatial depth
+\[
+ n=\left\lfloor\frac{c\xi N}{\log(2+K)}\right\rfloor.
+\]
+For $K\le N$, this gives $n\gtrsim N/L^{2.001}$, hence $m+q=o(n)$. All middle generations used in the Fourier estimates satisfy $B4^{-(n-k)}=o(1)$.
+\subsection{A uniform logarithmic derivative for the cosine products}
+The dependence on the bandwidth depth in the movement estimate can be removed. Let
+\[
+ Z_i=2\cdot4^{i-1}(2\mathbb Z+1),\qquad
+ \delta_i(z)=\operatorname{dist}(z,Z_i).
+\]
+These are the pole sets of the logarithmic derivatives of $\cos(\pi z/4^i)$. The sets $Z_i$ are pairwise disjoint. For $i\ge h$, they are contained in $2\cdot4^{h-1}\mathbb Z$. Choosing a nearest pole in each set gives distinct points separated by at least $2\cdot4^{h-1}$. Thus at most one index $i\ge h$ can have $\delta_i(z)<(2/3)4^{h-1}$. There are only $h-1$ smaller indices. If $\delta_{(j)}$ denotes the increasing rearrangement of the distances, then
+\[
+ \delta_{(j)}(z)\ge(2/3)4^{j-2}\qquad(j\ge2).
+\]
+Moreover, $\delta_{(1)}(z)\ge d$ whenever $\operatorname{dist}(z,\mathbb Z)\ge d$. The elementary inequality $|\cot u|\le1/u$ for $0<u\le\pi/2$ gives
+\begin{align*}
+ \left|\frac d{dz}\log\prod_{i\in I}\cos(\pi z/4^i)\right|
+ &\le\sum_{i\in I}\delta_i(z)^{-1}\\
+ &\le d^{-1}+2
+\end{align*}
+for every finite set of positions $I$. This holds uniformly in its length and extends to the two coordinate factors on the selected pole complement. The complex phase of the descendant multiplier has bounded logarithmic derivative, and its final sinc is controlled separately as before.
+
+
+The weak logarithmic derivative also has a sharper bound. Since
+\[
+ w_a(x)=a+2(1-a)\cos^2\pi x,\qquad
+ |w_a'(x)|\lesssim|\cos\pi x|,
+\]
+we have $|(\log w_a)'|\lesssim a^{-1/2}$. Geometric summation of the physical frequencies gives the same bound for every weak subproduct.
+
+\subsection{An independent window cutoff}
+Use a fixed nonnegative spatial bump of Gevrey order $20/19$, supported in $(0,1)$ with positive integral. A translate and rescaling of
+\[
+ \exp\big(-(x(1-x))^{-19}\big)\ind_{(0,1)}(x)
+\]
+has the required properties. Its derivatives satisfy $\|\chi^{(r)}\|_1\le C^{r+1}(r!)^{20/19}$, and hence
+\begin{equation}\label{eq:gevreydecay}
+ |\widehat\chi(w)|\le C\exp(-c|w|^{19/20}).
+\end{equation}
+For the derivative bound, Cauchy's estimate at boundary distance $u$ gives $C^{r+1}r!u^{-r}e^{-cu^{-19}}$. Maximizing in $u$ supplies the additional factor $(r!)^{1/19}$, up to an exponential constant. Integration by parts with the optimal $r$ gives \eqref{eq:gevreydecay}. See also \cite[Chapter~I]{rodino}.
+
+Split the window integral at $U_0=L^{9.6}$. On $|w|\le U_0$, the physical displacement is at most $U_0/T=O(L^{-5.4})$. With $d=L^{-3}$ the relative logarithmic movement is bounded by
+\[
+ C(d^{-1}+a^{-1/2})U_0/T=O(L^{-1.3995})=o(1/L).
+\]
+This controls every weak subproduct and the complex terminal denominator. The linear phase of that denominator has bounded derivative, and its sinc tends uniformly to one. In particular the movement error \eqref{eq:move} can be absorbed.
+
+The full inverse bound and $Q(X)Q(tX)\ge a^{2M}$ give
+\[
+ |\Psi(z)|^{-2}\lesssim BS L^{4.003}a^{-2M}
+ \le\exp(CL^{9.001}\log L)
+\]
+on the outer selection. The peak, bandwidth and additional polynomial factors in $N$ obey the same growth bound. The long window shifts instead cost
+\[
+ \int_{|w|>U_0}|\widehat\chi(w)|^2\,dw
+ \lesssim\exp(-cL^{9.12}),
+\]
+which dominates all those factors. Thus every long-shift error in Section~\ref{sec:compare} is $O(N^{-10})$. The distant signed residual estimate already treats all shifts through a finite fourth moment.
+
+\subsection{The explicit logarithmic ledger}
+The active selection needs only $S|E|\ge L^5$, by the centered spectral argument. The active pole cutoffs and the total-gap moment are also smaller than the final gap-test charge. The full gap-block tests contribute angular error at most
+\[
+ CS^{-1}L^{16.8623}.
+\]
+Thus $S|E|\ge L^{17.87}$ makes all removed mass $o(|E|/L)$, with a positive margin in the exponent. The cumulative local-prefix deficit gives the gap factor $L^{4.002}$, covered by $L^{4.003}$ in the partial-product bound.
+
+The positive active range is summed at a common generation. Its occurrence factor $M$ has no factor $S$ and is absorbed by $M\lesssim S$. The gap and uniform-hull ranges are geometrically summable. The frozen part has size
+\[
+ \frac{CKSL^{4.003}}n|E|\lesssim\frac{CKS}{N}L^{6.004}|E|,
+\]
+while the signed residual groups are smaller. Hence we use
+\begin{equation}\label{eq:terminalledger}
+ \mathcal H_{\rm good}(U_+)\le C\frac{KS}{N}L^{6.01}|E|+O(N^{-10}),
+\end{equation}
+where $\mathcal H_{\rm good}$ denotes the left side of \eqref{eq:subtreebound}.
+
+The discarded spatial mass costs $O(\xi|E|)=o(|E|/L)$. The central band costs $CKV_{\rm pk}|E|/B$, because
+\[
+ Tq^2\xi/n\lesssim L^{16}(\log L)^2/N=o(1).
+\]
+The exterior error is at most $CS^{-1}e^{-20L}L^{18.002}$. These estimates are uniform in $K$ and $S$ in the subsequent contradiction.
+
+\subsection{The directional tail}
+Set $D_0=7.02$. For $2\le K\le N/L^{7.02}$, choose $S$ as the largest four-power at most $N/(KL^{7.02})$. Then
+\[
+ \frac{N}{4KL^{7.02}}<S\le\frac{N}{KL^{7.02}}.
+\]
+Suppose
+\[
+ |E_{N,K}|\ge4\frac KN L^{24.89}.
+\]
+It follows that $S|E_{N,K}|\ge L^{17.87}$. Since $|E_{N,K}|\le|J|<1$, this also forces $S\ge L^{17.87}$ and hence $S\ge2T$ for large $N$. Thus no additional height restriction is needed for the negative-depth estimate in Section~\ref{sec:whole}.
+
+Apply the selection, Salem comparison and terminal estimate with $E=E_{N,K}$. The terminal upper bound is $CL^{-1.01}|E|$, while the selected lower bound is $c|E|/L$. The discarded-cell and central errors are $o(|E|/L)$. The inequality
+\[
+ |S_I|^2\le2|H_I/\Psi|^2+2|S_I-H_I/\Psi|^2
+\]
+and \eqref{eq:move} therefore give
+\[
+ M_{\rm all}(U_+)\le o(|E|/L)+o(1)M_{\rm all}(U_+),
+\]
+a contradiction to \eqref{eq:lowerU}. The negligible $N^{-10}$ error is absorbed because the assumed lower bound for $|E|$ is at least a fixed logarithmic power times $N^{-1}$.
+
+We obtain the working directional estimate
+\begin{equation}\label{eq:directionaltail}
+ |E_{N,K}|\lesssim\frac KN L^{24.89},
+ \qquad 2\le K\le N/L^{7.02}.
+\end{equation}
+When the right side exceeds $|J|$, the estimate is immediate. Increasing the absolute constant covers the bounded initial range of $N$.
+
+\subsection{Height integration and the remaining slopes}
+At a dyadic height $K$, the portion with $C_{\rm pr}/K<L_N\le2C_{\rm pr}/K$ has integral at most $2C_{\rm pr}|E_{N,K}|/K$, hence $CL^{24.89}/N$. There are $O(L)$ heights. Lengths below the last threshold cost $O(L^{7.02}/N)$. Therefore
+\begin{equation}\label{eq:chartaverage}
+ \int_{1/4}^1 L_N(t)\,dt\lesssim L^{25.89}/N.
+\end{equation}
+For $t\in[1/4,1]$ and $0\le h\le N$, self-similarity gives
+\begin{equation}\label{eq:anglescaling}
+ L_N(4^{-h}t)\le2^h4^{-h}L_{N-h}(t).
+\end{equation}
+Indeed split the first $h$ digits of the first coordinate and use $C_N\subset C_{N-h}$ in the second. After the angular change of variables the interval $[4^{-h-1},4^{-h}]$ costs at most
+\[
+ 8^{-h}\int_{1/4}^1 L_{N-h}(t)\,dt.
+\]
+Apply \eqref{eq:chartaverage} for $h\le N/2$ and sum the geometric series. The remaining slopes have exponentially small total length. The reduction \eqref{eq:favchart} now gives the stated working conclusion
+\[
+ \Fav(\mathcal K_N)\lesssim\frac{\log^{26}(2+N)}N.
+\]
+Every fixed power of $\log(2+N)$ is $O_\varepsilon(N^\varepsilon)$, giving \eqref{eq:mainepsilon} as well.
+
+
+\section{A long projection with few first marks}\label{sec:example}
+The averaging in the preceding argument has a concrete role. There are long directions where the marked fraction at the first quadratic threshold is polynomially small. We verify this for a family of exact-overlap slopes in the classification of Kong and Sun \cite{ks}.
+
+\subsection{The exact-overlap recursion}
+Take $t_m=\tfrac12+3/[2(4^{m+1}-1)]$, $a_0=(1+t_m)/3$ and $\lambda_m=4^{-m-1}$. Write $W_j=a_0 f_{j,t_m}$ for the integer count in the hull and $T_{p,j}=\int_0^{a_0} W_j(x)^p\,dx$. For $j<0$ use $T_{p,j}=L_j=a_0$. At this slope
+\begin{align*}
+ L_{j+1}&=L_j-\lambda_m L_{j-m},\\
+ T_{p,j+1}&=T_{p,j}+(2^p-2)\lambda_m T_{p,j-m},\qquad p>1.
+\end{align*}
+Indeed only the two middle first-generation copies have intersecting interiors. On undoing their common factor of four, the overlap compares a point $x\in[0,\Delta]$ with its reflection $\Delta-x$, where $\Delta=a_0-(1-t_m)=a_0 4^{-m}$. In this interval the first $m$ letters must be zero whenever they are present. For $j\ge m$ the remaining count is a rescaled copy of $W_{j-m}$, symmetric about the midpoint. For $j<m$ it is identically one there. Thus both counts agree, the occupied overlap has length $4^{-m} L_{j-m}$ before the factor of four, and adding equal counts in the power integral multiplies their common power by $2^p-2$ in the increment.
+
+\subsection{The first quadratic crossing}
+Monotonicity and the support recursion imply $L_{j+1}/L_j\ge1-2\lambda_m$ for all $j$ when $m$ is large. To see this by induction, use $L_{j-m}/L_j\le(1-2\lambda_m)^{-m}<2$, also with the negative-index convention. In fact that ratio is $1+O(m\lambda_m)$, so
+\[
+  \log(L_j/a_0)=-\lambda_m j+O((m+1)\lambda_m^2j).
+\]
+For the increasing moment, $T_{p,j+1}\le(1+(2^p-2)\lambda_m)T_{p,j}$, giving by the same substitution
+\[
+  \log(T_{p,j}/a_0)=(2^p-2)\lambda_m j+O_p((m+1)\lambda_m^2j).
+\]
+Fix $0<v<1$ and $v/2<c<v$, take $N=N_m$ so that $\lambda_m N/\log N\to c$, and put $K=N^v$. Thus $L_N=N^{-c+o(1)}\gg1/K$ but $\int f_{N,t_m}^2=N^{2c+o(1)}\gg K$. At the first $j$ for which $\int f_{j,t_m}^2\ge K$, the one-step ratio gives $\lambda_m j=(1/2+o(1))\log K$.
+
+\subsection{A maximal estimate for all earlier marks}
+Let $p^{\rm mark}_j$ be the probability that a fair word meets a height-$K$ stack at some prefix through $j$. The maximal-function argument puts its terminal points in $\{\mathsf M f_{j,t_m}\ge c_1 K\}$. By H\"older's inequality and the strong $(1+s,1+s)$ maximal inequality,
+\[
+ p^{\rm mark}_j\lesssim_s K^{-s}\int f_{j,t_m}^{1+s}
+                 = K^{2^s-1-s+o(1)},\qquad 0<s<1.
+\]
+In particular $p^{\rm mark}_j\le K^{-(3/2-\sqrt2)+o(1)}$ by taking $s=1/2$. The union over the earlier generations is already included. This calculation explains why a direction-by-direction lower bound on the marked fraction would give the wrong estimate even along a sequence inside the large-projection set.
+
+\subsection{The exponent of the marked fraction}
+The power for the marked fraction in this example can be determined exactly. Define
+\[
+ s_* = \log_2\!\left(\frac1{\log 2}\right),\qquad
+ \kappa = 1+s_*-\frac1{\log 2}=0.0860713\ldots .
+\]
+Then along the same thresholds and directions,
+\begin{equation}\label{eq:sharpmark}
+                        p^{\rm mark}_j=K^{-\kappa+o(1)} .
+\end{equation}
+Taking $s=s_*$ in the maximal estimate gives the upper bound. For the reverse inequality, first sample a fair word of length $j$ and then a uniform point of its hull. The density of this point is $f_{j,t_m}=W_j/a_0$. For $Y=\log W_j/\log K$ under this law, the moment recurrence gives at every fixed $s>0$
+\[
+   \Lambda_K(s):=\frac1{\log K}\log\mathbb E K^{sY}
+                   =2^s-1+o(1)=:\Lambda(s)+o(1).
+\]
+A sampled point with $Y\ge1$ belongs to at least $K$ projected hulls, so its own word meets a mark. To lower-bound its probability, fix $x>1$ close to one and choose $s>0$ with $\Lambda'(s)=x$. Weight the point law by $K^{sY}/\mathbb E K^{sY}$. For $0<\eta<x-1$ the resulting law gives probability tending to one to $|Y-x|\le\eta$. For example the logarithm of its upper-tail probability divided by $\log K$ is bounded above by
+\[
+           \Lambda(s+h)-\Lambda(s)-h(x+\eta)+o(1)<0
+\]
+for a sufficiently small fixed $h>0$. The lower tail follows with $-h$ and $s-h>0$. Changing back to the original law gives
+\[
+  \liminf_{m\to\infty}\frac{\log p^{\rm mark}_j}{\log K}
+                  \ge \Lambda(s)-s(x+\eta).
+\]
+Let $\eta\downarrow0$ and then $x\downarrow1$. The resulting value is $\Lambda(s_*)-s_*=-\kappa$. Multiplying the height threshold by any fixed positive constant gives the same logarithmic rate, by the same argument. Thus even selecting every preceding height crossing has a genuine power loss on these directions. Keeping the full descendants in Section~\ref{sec:whole} allows the angular estimate to use their Fourier contribution.
+
+
+
+\section{The remaining logarithmic losses}\label{sec:remaining}
+The preceding calculation makes the logarithmic envelope explicit. In the present ledger, the gap tests set the angular budget $17.87$, the partial-product estimate costs $4.003$, and the active stopping depths are summed at a common generation. The active spectral transfer alone needs only budget $5$. Further improvement of that active estimate therefore leaves the gap-test and medium-depth costs to address. It also distinguishes costs that came from summing objects separately from costs that are still present after their common structure is used. We record these points to specify what an improvement of the logarithmic exponent would have to prove.
+
+The integral $D_l(t)$ of an unused weak mask is bounded by $D_0(t)$ for each slope. Thus no further refinement of an angular pigeonhole over $l$ is needed for that part of the proof. Similarly, a stopped subtree beyond the bandwidth has a signed multiplier with quadratic cancellation. Its depths already sum geometrically. The active completion has an occurrence factor $M$, which is absorbed by $M\lesssim S$ under the current angular budget. The refined gap and signed-hull terms are summed geometrically. Reducing the angular budget would require a replacement for that absorption and for the canonical integral charge $(M+1)/S$.
+
+The longest part of the weak block comes from the choice $a=L^{-8.001}$. The entropy and second moment at one branch cost $a^{5/4}$, while the number of active positions is $M\asymp L/a$. Their accumulated variance is therefore of order
+\[
+ Ma^{5/4}\asymp La^{1/4}.
+\]
+The refined selection keeps tilted mass $c|E|/L$. We make the exceptional active mass smaller than that amount before choosing the gap. This is the reason for using a much smaller $a$ than would be needed to retain a fixed fraction of the original mass. A joint selection of the active likelihood ratios and the gap, with the correct leading coefficient in the gap moment, could allow a shorter weak block. The necessary statement concerns the restricted two-coordinate measure on an arbitrary measurable slope set $E$.
+
+There is also a logarithm from integration over height levels. A directional estimate of the form
+\[
+ |E_{N,K}|\lesssim \frac{K}{N}L^A
+\]
+gives $L^A/N$ at each dyadic height and hence $L^{A+1}/N$ after summing the heights. Bateman--Volberg's lower bound shows that at least one logarithm must survive in the average. Determining how this level summation interacts with the tiling directions is part of the sharp logarithmic question.
+
+\subsection{A separate loss from propagation and height integration}
+Even after idealizing the frequency and medium-depth losses as constants, the present propagation step has
+\[
+ \frac\xi n\asymp\frac{\log(2+K)}N.
+\]
+In that idealized form, the residual upper bound is $CKS\log(2+K)|E|/N$, and the angular selection requires $S|E|\gtrsim1$. The resulting separate directional bound has size $(K/N)\log(2+K)$. Integrating it over dyadic heights would give
+\[
+ \frac1N\sum_{j\lesssim\log N}j\asymp\frac{(\log N)^2}{N}.
+\]
+Thus this sequence of per-height estimates still contains two logarithms after the other losses are removed. A joint-height estimate, or a different use of the stopping probability, is needed to reach the single Bateman--Volberg logarithm through this route. This is a limitation of the current deductions and gives no lower bound for the true Favard length.
+
+\subsection{An exact gap identity at a tiling direction}
+The initial gap has additional structure at $t=1/2$. Write
+\[
+ F_0(x)=-2\log_4|\cos\pi x|.
+\]
+At points where the expressions are finite,
+\begin{equation}\label{eq:tilinggap}
+ \sum_{j=0}^{s-1}\big(F_0(4^jx)+F_0(4^jx/2)\big)
+ =2s+2\log_4|\sin(\pi x/2)|
+       -2\log_4|\sin(\pi4^s x/2)|.
+\end{equation}
+To verify the identity, use
+\[
+ \cos u\cos(u/2)=\frac{\sin(2u)}{4\sin(u/2)}.
+\]
+The numerator at one slot is the denominator at the next slot. Multiplication over $j$ gives
+\[
+ \prod_{j=0}^{s-1}|\cos(\pi4^jx)\cos(\pi4^jx/2)|
+ =\frac{|\sin(\pi4^s x/2)|}{4^s|\sin(\pi x/2)|},
+\]
+and taking logarithms proves \eqref{eq:tilinggap}. In particular, the fluctuations about $2s$ are boundary terms at this slope. This identity is consistent with the exact-identity input of the NPV argument and the tiling-based identities used by \L{}aba and Zhai \cite{npv,lz}.
+
+Equation~\eqref{eq:tilinggap} does not supply the joint selection needed on a general measurable set of slopes. To use it quantitatively near rational tiling directions, one would need a perturbation estimate that tracks the denominator of the slope, the length $s$ of the gap, and the tilted mass simultaneously. The high-frequency comparison in Section~\ref{sec:angular} supplies one form of angular control, but the current proof still uses the first-moment selection \eqref{eq:gapupper}. A uniform distributional estimate for the gap on the same selected active measure is a concrete remaining problem.
+
+\subsection{A sufficient joint estimate for the squared logarithm}
+The calculations identify a precise unproved target. For a fixed small stopping probability $\xi$, take $n\asymp\xi N/\log(2+K)$. Suppose a joint angular selection and stopped Fourier estimate were available with
+\[
+ M_{\rm all}(U)\ge c|E|,\qquad S|E|\ge C,
+\]
+and
+\[
+ \mathcal H_{\rm good}(U)
+ \le C\frac{KS\log(2+K)}N|E|,
+\]
+with central and discarded-cell errors absorbed by the same lower mass. These statements would replace the present powers $17.87$ and $4.003$, and would also have to control the active occurrence factor $M$ and the canonical charge $(M+1)/S$ when $S<M$.
+
+Choose $S$ comparable to $cN/(K\log(2+K))$, with a sufficiently small fixed $c$. The upper bound would contradict the lower bound whenever the angular hypothesis is met. This would give
+\[
+ |E_{N,K}|\lesssim\frac{K\log(2+K)}N.
+\]
+Dyadic height integration then gives
+\[
+ \frac1N\sum_{j\lesssim\log N}\log(2+2^j)
+ \lesssim\frac{(\log N)^2}N.
+\]
+The current proof establishes the corresponding estimates with additional logarithmic powers. The joint estimate in this subsection remains open. The appendix records moment and gap-distribution information relevant to it, together with an exact tiling-direction obstruction to a pointwise version.
+\subsection{Scope of the method}
+The positive-kernel diagonal is Salem's observation. The projected cosine products, the multiplicity threshold and self-similar propagation come from the Favard literature reviewed in the introduction. The proposed additional estimates here concern the angular comparison uniform in prefix depth, its use with a test controlling every partial descendant quotient, and the summation of the signed stopped descendants. An extension to other rational product sets would require the corresponding coefficient bounds and a partial-product comparison for their masks. The tiling and cyclotomic results cited in the introduction identify settings in which such an analysis may be possible. The present argument and its logarithmic bookkeeping concern the classical four-corner construction.
+
+
+\appendix
+\section{Moment estimates related to the logarithm-squared question}\label{sec:appendix-moments}
+The logarithmic conclusion above uses the angularly averaged partial-product selection of Section~\ref{sec:logselect}. We record two additional estimates that concern possible improvements. The first supplies a near-$L^1$ input for higher Fourier moments. The second gives a constant-mass joint gap estimate under full-period Haar averaging. We finish with a tiling-direction concentration calculation that shows why the required angular localization has to retain the joint future weight.
+\subsection{A uniform near-$L^1$ moment from the stopping construction}
+Fix a slope and threshold $K$. Suppose the probability of meeting a first mark by depth $n$ is at most $\xi$. For $1<p\le2$ write $\varepsilon=p-1$ and
+\[
+ A_p(n)=\max_{0\le j\le n}\|f_{j,t}\|_p^p.
+\]
+The first-mark decomposition gives the inequality
+\begin{equation}\label{eq:near-l1-recursion}
+ A_p(n)\le C K^{\varepsilon}
+       +C(Kn)^{\varepsilon}\xi A_p(n),
+\end{equation}
+with absolute constants uniform for $1<p\le2$. Consequently, if
+\[
+ 0<\varepsilon\le\frac c{\log(2+Kn)}
+\]
+and $\xi$ is a sufficiently small fixed constant, then
+\[
+ A_p(n)\le C K^{\varepsilon}\le C.
+\]
+
+Here is the proof. For every $j\le n$, freeze its first-marked words and let $g_j$ be the resulting density. Its mass is one and $\|g_j\|_2^2\le CK$. Interpolation gives
+\[
+ \|g_j\|_p^p\le(CK)^{\varepsilon}.
+\]
+Let $\sigma_{r,j}$ denote the actual descendants at depth $j$ of the first marks at depth $r$. Their root hulls have overlap at most $CK$ pointwise. Convexity at each point, followed by scaling in each hull, gives
+\[
+ \|\sigma_{r,j}\|_p^p
+ \le(CK)^{\varepsilon}p_r(t)\|f_{j-r,t}\|_p^p.
+\]
+Since there are at most $j$ generations, Minkowski and the scalar H\"older inequality yield
+\begin{align*}
+ \left\|\sum_{r\le j}\sigma_{r,j}\right\|_p^p
+ &\le(CK)^{\varepsilon}A_p(n)
+           \left(\sum_{r\le j}p_r(t)^{1/p}\right)^p\\
+ &\le(CKn)^{\varepsilon}\left(\sum_{r\le j}p_r(t)\right)A_p(n)\\
+ &\le(CKn)^{\varepsilon}\xi A_p(n).
+\end{align*}
+The positive measure inequality $f_{j,t}\le g_j+\sum_r\sigma_{r,j}$ and
+$(a+b)^p\le2^{p-1}(a^p+b^p)$ prove \eqref{eq:near-l1-recursion} after taking the maximum over $j$. The coefficient $C(Kn)^\varepsilon\xi$ is less than $1/2$ for the stated choices, which proves the result.
+
+Choosing $p-1=c/\log(2+Kn)$ gives conjugate exponent $q\asymp\log(2+Kn)$. Hausdorff--Young \cite{steinFourier} therefore gives a uniform $L^q$ Fourier bound for these terminal densities. The conjugate exponent may also be chosen as an even integer above a fixed multiple of $\log(2+Kn)$. A weighted estimate is still needed to control the canonical $L^2$ tail integral appearing in the positive common-depth argument. A further frequency-localized or weighted estimate would be needed to use it there.
+
+\subsection{A constant-mass gap bound over a full rational period}
+The following one-sided estimate does hold uniformly in the rational slope under full-period Haar averaging. It is a partial substitute for the missing joint angular estimate.
+
+\begin{proposition}
+There are absolute constants $c,C>0$ such that, for every reduced positive rational $t=p/q$ and every integer $s\ge1$,
+\[
+ \frac1q\left|\left\{x\in[0,q]:
+ \sum_{j=0}^{s-1}\big(F_0(4^jx)+F_0(t4^jx)\big)\le2s+C
+ \right\}\right|\ge c.
+\]
+The conclusion concerns unweighted averaging over a full rational period.
+\end{proposition}
+\begin{proof}
+Write $T(u)=4u\pmod1$, $\ell=\log4$, and
+\[
+ f(u)=F_0(u)-1,\qquad H(u)=\log|2\sin\pi u|.
+\]
+Both functions have zero circle mean and belong to $L^r(\mathbb T)$ for every finite $r$. Let $\mathcal L$ denote the uniform inverse-branch transfer operator of $T$. The sine product identities give
+\[
+ \mathcal LH=H/4,\qquad
+ \mathcal Lf=-H/(2\ell),\qquad
+ \mathcal L(f(2\cdot))=-H/\ell.
+\]
+Put
+\[
+ g_1=-\frac2{3\ell}H,\qquad
+ g_2=-\frac4{3\ell}H,\qquad
+ d=f+g_1-g_1\circ T.
+\]
+Then $\mathcal Ld=0$. Moreover
+\[
+ f(u)+f(2u)=\frac2\ell\big(H(u)-H(Tu)\big),
+\]
+so
+\[
+ f(2u)+g_2(u)-g_2(Tu)=-d(u).
+\]
+Here the last expression is the martingale part of $f(2u)$, and is not the function $d(2u)$.
+
+The Fourier coefficients of $d$ are
+\[
+ \widehat d(n)=
+ \begin{cases}
+ -2/(3\ell|n|),&n\text{ odd},\\
+ 4/(3\ell|n|),&n\equiv2\pmod4,\\
+ 0,&4\mid n.
+ \end{cases}
+\]
+If $r,v$ are relatively prime odd positive integers, orthogonality of Fourier modes gives
+\begin{equation}\label{eq:odd-core-covariance}
+ \int_{\mathbb T}d(ru)d(vu)\,du=\frac{V}{rv},
+ \qquad V=\|d\|_2^2>0.
+\end{equation}
+Indeed the matching frequencies are $vn$ and $rn$, and multiplication by an odd integer preserves the two parity classes in the displayed coefficient formula. Each coefficient is divided by that integer.
+
+Factor $p=2^{2a+\epsilon}r$, $q=2^{2b+\eta}v$, with $r,v$ odd and $\epsilon,\eta\in\{0,1\}$. Since $p,q$ are relatively prime, so are $r,v$. Multiplication by an odd integer commutes with $\mathcal L$. Thus
+\begin{align*}
+ X_s(u)&:=\sum_{j<s}\big(f(p4^ju)+f(q4^ju)\big)\\
+ &=\sum_{j=a}^{a+s-1}(-1)^\epsilon d(rT^ju)
+ +\sum_{j=b}^{b+s-1}(-1)^\eta d(vT^ju)+B_s(u),
+\end{align*}
+where $\|B_s\|_4\le C_0$ uniformly in all parameters. The boundary bound follows by telescoping the corresponding $g_1$ or $g_2$ terms. Integer dilations preserve Haar measure and hence all their $L^4$ norms.
+
+Call the two displayed martingale sums together $M_s$. Different time indices are orthogonal reverse martingale differences. If $rv\ge3$, equation~\eqref{eq:odd-core-covariance} bounds the variance at an overlapping time between $4V/3$ and $8V/3$, and a time in only one interval has variance $V$. Hence
+\[
+ c_1s\le\mathbb EM_s^2\le C_1s.
+\]
+If $r=v=1$, the signs are either equal, with the same order of variance, or opposite. In the latter case the overlapping time indices cancel exactly. The number of remaining indices is
+\[
+ n_*=2\min(s,|a-b|),
+\]
+and $\mathbb EM_s^2=Vn_*$. In every case, writing $n$ for the number of nonzero time terms after this cancellation, we have
+\[
+ \mathbb EM_s^2\asymp n,\qquad
+ \mathbb E|M_s|^4\lesssim n^2.
+\]
+The fourth-moment estimate follows from the martingale square-function inequality \cite{burkholder},
+\[
+ \mathbb E|\sum_jD_j|^4\lesssim
+ \mathbb E(\sum_jD_j^2)^2
+ \le n\sum_j\mathbb E D_j^4\lesssim n^2.
+\]
+The individual $L^4$ norms are uniformly bounded, since at most two integer dilates of $d$ occur at a time. A reverse finite filtration can be read in the opposite order to apply the usual martingale inequality.
+
+When $n$ is large, interpolation gives $\mathbb E|M_s|\gtrsim\sqrt n$. Since $M_s$ has mean zero, each sign has first absolute moment at least $c_2\sqrt n$. Cauchy--Schwarz then gives constants $c_3,c_4>0$ such that
+\[
+ \mathbb P\{M_s\le-c_3\sqrt n\}\ge c_4.
+\]
+The bounded $L^4$ norm of $B_s$ makes
+$\mathbb P\{|B_s|>c_3\sqrt n\}\lesssim n^{-2}$. Thus $\mathbb P\{X_s\le0\}\ge c_4/2$ for all sufficiently large $n$. If $n$ is bounded, $\|X_s\|_2$ is bounded, so a sufficiently large absolute $C$ gives $\mathbb P\{X_s\le C\}\ge1/2$. This proves a uniform positive lower bound in every case.
+
+Finally substitute $x=qu$. Then $tx=pu$, and Haar measure $du$ is normalized Lebesgue measure on the full interval $[0,q]$ in $x$. The proposition follows.
+\end{proof}
+
+The remaining step is localization. The manuscript uses a fixed compact $x$-shell weighted by two future Riesz products and then restricts the slopes to an arbitrary measurable set $E$. Full rational-period Haar averaging does not provide that estimate. In particular, restriction to an interval of length $O(1/q)$ in the variable $u$ destroys the exact Haar martingale identities above. A quantitative localization or an angular transfer of this joint sign event is still needed before the proposition can replace the current $|E|/L$ selection.
+
+
+\subsection{Joint future concentration at the tiling direction}
+A uniform future-weighted bound at each individual slope is obstructed by the exact tiling direction. Put $r=1-a$ and
+\[
+ v_a(u)=w_a(u)w_a(2u)
+ =1+(r+r^2/2)\cos(2\pi u)+r\cos(4\pi u)
+                         +(r^2/2)\cos(6\pi u).
+\]
+The four-point inverse-branch average is one. Let $\nu_{a,M,k}$ be the circle probability whose density is the product of $M$ such weak factors followed by $k$ canonical factors. Its first Fourier coefficient obeys the affine recursion
+\[
+ \widehat\nu(1)=c_1+c_3\widehat\nu_{\rm tail}(1),
+ \qquad c_1=r/2+r^2/4,\quad c_3=r^2/4.
+\]
+The only current Fourier indices congruent to one modulo four are $1$ and $-3$, which proves this recursion. Iteration through the weak block gives
+\[
+ \widehat\nu_{a,M,k}(1)
+ =\frac{c_1}{1-c_3}(1-c_3^M)+c_3^M\widehat\nu_{0,k}(1),
+ \qquad \frac{c_1}{1-c_3}=\frac{1-a}{1+a}.
+\]
+Since the last coefficient has modulus at most one, every fixed $0<\delta<1/2$ satisfies
+\begin{equation}\label{eq:joint-tiling-concentration}
+ \nu_{a,M,k}\{\operatorname{dist}(u,\Z)\ge\delta\}
+ \le\frac{1-\Re\widehat\nu_{a,M,k}(1)}{1-\cos(2\pi\delta)}
+ \le C_\delta(a+4^{-M}).
+\end{equation}
+This estimate is uniform in the subsequent canonical depth $k$.
+
+At slope $t=1/2$ the future joint coordinate is $u=Sx/2$, and the exact gap identity reads
+\[
+ Z_s(x,1/2)-2s
+ =2\log_4|\sin(\pi x/2)|-2\log_4|\sin(\pi Sx/2)|.
+\]
+On a fixed compact shell $x\in[\alpha,\beta]\subset(0,1)$, the event $Z_s\le2s+C$ forces $\operatorname{dist}(u,\Z)\ge\delta_C>0$. Period averaging of a fixed smooth shell amplitude then bounds its normalized future-weighted mass by $O_C(a+4^{-M}+S^{-1})$. In the manuscript's parameters this is much smaller than a constant. The pure canonical case is the Fej\'er identity
+\[
+ R_k(Sx)R_k(Sx/2)=F_{4^k-1}(Sx/2),
+\]
+whose mass away from the integer poles tends to zero as $k$ grows.
+
+Thus a full-period Haar gap estimate has to be transferred together with the future weight and averaged over directions before it can strengthen Section~\ref{sec:logselect}. The exact tiling direction is a concrete test of that transfer. The current proof uses a lower bound on $S|E|$ to obtain an angularly averaged statement, so this pointwise concentration is compatible with its selection proposition.
+
+\begin{thebibliography}{99}
+\linespread{0.96}\selectfont
+\bibitem{bv} M.~Bateman and A.~Volberg,
+\href{https://arxiv.org/abs/0807.2953}{\emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}},
+Math. Res. Lett. \textbf{17} (2010), 959--967.
+
+\bibitem{blv} M.~Bond, I.~{\L}aba and A.~Volberg,
+\href{https://arxiv.org/abs/1109.1031v4}{\emph{Buffon's needle estimates for rational product Cantor sets}},
+Amer. J. Math. \textbf{136} (2014), 357--391.
+
+\bibitem{lz} I.~{\L}aba and K.~Zhai,
+\href{https://doi.org/10.1112/blms/bdq059}{\emph{The Favard length of product Cantor sets}},
+Bull. Lond. Math. Soc. \textbf{42} (2010), 997--1009.
+
+\bibitem{lin} Y.~Lin, \href{https://github.com/CoolRmal/FavardLength}{\emph{FavardLength}},
+Lean~4 formalization (2026). See also
+\href{https://github.com/CoolRmal/FavardLength/blob/main/docs/proof-account-beyond.md}{\emph{How the Lean proof of the beyond-quarter exponent goes}},
+the author's proof account for revision \texttt{36fbea2}.
+
+\bibitem{marshall} C.~Marshall,
+\href{https://arxiv.org/abs/2509.02882v2}{\emph{Improved power laws for the Favard length problem in all dimensions}},
+preprint, arXiv:2509.02882, version~2 (2026).
+
+\bibitem{npv} F.~Nazarov, Y.~Peres and A.~Volberg,
+\href{https://arxiv.org/abs/0801.2942}{\emph{The power law for the Buffon needle probability of the four-corner Cantor set}},
+Algebra i Analiz \textbf{22} (2010), 82--97. English translation in
+St. Petersburg Math. J. \textbf{22} (2011), 61--72.
+
+\bibitem{ks} D.~Kong and B.~Sun, \href{https://doi.org/10.1016/j.indag.2024.08.006}{\emph{Projections of four corner Cantor set: total self-similarity, spectrum and unique codings}}, Indag. Math. \textbf{36} (2025), 764--796.
+\bibitem{mattila90} P.~Mattila, \href{https://doi.org/10.1512/iumj.1990.39.39011}{\emph{Orthogonal projections, Riesz capacities, and Minkowski content}}, Indiana Univ. Math. J. \textbf{39} (1990), 185--198.
+\bibitem{mattila95} P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics, vol.~44, Cambridge University Press, Cambridge, 1995.
+\bibitem{ps} Y.~Peres and B.~Solomyak, \href{https://msp.org/pjm/2002/204-2/pjm-v204-n2-p10-s.pdf}{\emph{How likely is Buffon's needle to fall near a planar Cantor set?}}, Pacific J. Math. \textbf{204} (2002), 473--496.
+\bibitem{tao} T.~Tao, \href{https://doi.org/10.1112/plms/pdn037}{\emph{A quantitative version of the Besicovitch projection theorem via multiscale analysis}}, Proc. Lond. Math. Soc. (3) \textbf{98} (2009), 559--584.
+\bibitem{kenyon} R.~Kenyon, \href{https://doi.org/10.1007/BF02774038}{\emph{Projecting the one-dimensional Sierpi\'nski gasket}}, Israel J. Math. \textbf{97} (1997), 221--238.
+\bibitem{lw} J.~C.~Lagarias and Y.~Wang, \href{https://doi.org/10.1007/s002220050056}{\emph{Tiling the line with translates of one tile}}, Invent. Math. \textbf{124} (1996), 341--365.
+\bibitem{bvgasket} M.~Bond and A.~Volberg, \href{https://arxiv.org/abs/0912.5095}{\emph{Buffon needle lands in $\varepsilon$-neighborhood of a 1-dimensional Sierpinski gasket with probability at most $|\log\varepsilon|^{-c}$}}, C. R. Math. Acad. Sci. Paris \textbf{348} (2010), 653--656.
+\bibitem{bvgeneral} M.~Bond and A.~Volberg, \href{https://arxiv.org/abs/0912.5111}{\emph{Buffon's needle landing near Besicovitch irregular self-similar sets}}, Indiana Univ. Math. J. \textbf{61} (2012), 2085--2109.
+\bibitem{lm} I.~\L{}aba and C.~Marshall, \href{https://doi.org/10.19086/da.57602}{\emph{Vanishing sums of roots of unity and the Favard length of self-similar product sets}}, Discrete Anal. (2022), Paper No.~19, 31 pp.
+\bibitem{labasurvey} I.~\L{}aba, \href{https://arxiv.org/abs/1212.0247}{\emph{Recent progress on Favard length estimates for planar Cantor sets}}, in \emph{Operator-Related Function Theory and Time-Frequency Analysis}, Abel Symposia, vol.~9, Springer, Cham, 2015, 117--145.
+\bibitem{blz} M.~Bond, I.~\L{}aba and J.~Zahl, \href{https://doi.org/10.1090/tran/6585}{\emph{Quantitative visibility estimates for unrectifiable sets in the plane}}, Trans. Amer. Math. Soc. \textbf{368} (2016), 5475--5513.
+\bibitem{cdt} L.~Cladek, B.~Davey and K.~Taylor, \href{https://arxiv.org/abs/2003.03620}{\emph{Upper and lower bounds on the rate of decay of the Favard curve length for the four-corner Cantor set}}, Indiana Univ. Math. J. \textbf{71} (2022), 1003--1025.
+\bibitem{bt} R.~Bongers and K.~Taylor, \href{https://arxiv.org/abs/2105.01708}{\emph{Transversal families of nonlinear projections and generalizations of Favard length}}, Anal. PDE \textbf{16} (2023), 279--308.
+\bibitem{css} A.~Chang, P.~Shmerkin and V.~Suomala, \href{https://doi.org/10.1007/s00039-026-00743-3}{\emph{Sharp Favard length of random Cantor sets}}, Geom. Funct. Anal. \textbf{36} (2026), 786--830.
+\bibitem{stein} E.~M.~Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series, vol.~30, Princeton University Press, Princeton, NJ, 1970.
+\bibitem{williams} D.~Williams, \href{https://doi.org/10.1017/CBO9780511813658}{\emph{Probability with Martingales}}, Cambridge Mathematical Textbooks, Cambridge University Press, Cambridge, 1991.
+\bibitem{rodino} L.~Rodino, \href{https://doi.org/10.1142/9789814360036}{\emph{Linear Partial Differential Operators in Gevrey Spaces}}, World Scientific, Singapore, 1993.
+\bibitem{steinFourier} E.~M.~Stein and R.~Shakarchi, \href{https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis}{\emph{Fourier Analysis: An Introduction}}, Princeton Lectures in Analysis, vol.~1, Princeton University Press, Princeton, NJ, 2003.
+
+\bibitem{burkholder} D.~L.~Burkholder, \href{https://doi.org/10.1214/aop/1176997023}{\emph{Distribution function inequalities for martingales}}, Ann. Probab. \textbf{1} (1973), 19--42.
+\end{thebibliography}
+\end{document}
