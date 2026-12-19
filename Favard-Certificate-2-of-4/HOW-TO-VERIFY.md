@@ -1,40 +1,53 @@
-# Four-corner Favard length proof certificate
+# Verify the four-corner Favard length certificate
 
-The four ZIP files together contain the original proof export. Part 1 also includes the two Lean source archives and their checksums. Each ZIP contains one piece of the certificate and these instructions.
+The proof archive is split into four files, one in each `Favard-Certificate-…-of-4` folder. Part 1 also contains the two Lean source archives and the checksums. You can check the proof terms without compiling mathlib or the project.
 
-## Recover the certificate on macOS or Linux
+## 1. Get the repository
 
-Download all four ZIPs into a fresh directory. Keep their filenames unchanged. Open a terminal in that directory and run the following commands. The first command creates a new directory so that an earlier copy stays intact.
+At the [repository home page](https://github.com/certainty-principle/favard-length-endpoint), select **Code → Download ZIP** and extract it once, or clone the repository. Install [Elan](https://lean-lang.org/install/) for Lean if needed. The included `lean-toolchain` selects Lean 4.35.0-rc2. The first run may download this toolchain.
+
+## 2. Reassemble and check the archives
+
+On macOS or Linux, open a terminal in the **repository root**, the directory containing all four certificate folders. Use a fresh copy so that `Recovered` does not already exist. These commands require `shasum` and `unzip`.
 
 ```sh
 mkdir Recovered && (
   set -e
-  for i in 1 2 3 4
-  do
-    unzip -q "Favard-Certificate-${i}-of-4.zip" -d "Recovered/part${i}"
-  done
+  cp Favard-Certificate-1-of-4/LeanEndpoint-certified.zip Favard-Certificate-1-of-4/LeanEndpoint-compact.zip Favard-Certificate-1-of-4/SHA256SUMS.txt Recovered/
+  cat Favard-Certificate-1-of-4/proof.001 \
+      Favard-Certificate-2-of-4/proof.002 \
+      Favard-Certificate-3-of-4/proof.003 \
+      Favard-Certificate-4-of-4/proof.004 > Recovered/LeanEndpoint-proof-export.zip
   cd Recovered
-  cp part1/LeanEndpoint-certified.zip part1/LeanEndpoint-compact.zip part1/SHA256SUMS.txt .
-  cat part1/proof.001 part2/proof.002 part3/proof.003 part4/proof.004 > LeanEndpoint-proof-export.zip
   shasum -a 256 -c SHA256SUMS.txt
   unzip -q LeanEndpoint-proof-export.zip
 )
 ```
 
-All three checks should report `OK`. The SHA-256 of the reconstructed export ZIP is
+Continue only if all three archives report `OK` and extraction succeeds. If any check fails, obtain a fresh copy of all four parts from the same revision. The expected SHA-256 of `LeanEndpoint-proof-export.zip` is
 
 ```text
 90e9d191d40457b816e7b1b521fbb1ad9077d858bd84250702261511cf59bcd0
 ```
 
-## Verify the proof terms
+## 3. Check the proof terms
 
-With [Elan](https://lean-lang.org/install/) installed, start in the same directory as the four ZIP files. The supplied `lean-toolchain` selects Lean 4.35.0-rc2.
+From the same repository root, run both checkers.
 
 ```sh
-cd Recovered/FavardProof
-"$(lean --print-prefix)/bin/leanchecker" --from-export endpoint.ndjson
-"$(lean --print-prefix)/bin/nanoda_bin" nanoda.json
+(
+  set -e
+  cd Recovered/FavardProof
+  "$(lean --print-prefix)/bin/leanchecker" --from-export endpoint.ndjson
+  "$(lean --print-prefix)/bin/nanoda_bin" nanoda.json
+  echo "Both proof checkers succeeded."
+)
 ```
 
-Both programs should exit successfully. Nanoda can finish silently. See `statement.lean.txt` for the theorem and `verification.log` for the checked declarations. This export was generated from the modular version. Its companion source archives in `Recovered` each contain a folder named `LeanEndpoint`, so extract them in separate directories.
+Lean should report that its kernel accepts the solution. Nanoda can finish silently. The final message appears only if both commands succeed. The supplied configuration permits just `propext`, `Classical.choice`, and `Quot.sound`.
+
+The extracted folder contains `statement.lean.txt` and `verification.log`. Compare the [statement](../1-Upload-files/statement.lean.txt) with the intended mathematics. The [verification log](../1-Upload-files/tools/verification.log) lists the 17 exported declarations and the digest of the uncompressed export.
+
+## Optional source builds
+
+See the [source guide](../1-Upload-files/README.md) for the compact build. The certificate was exported from the modular edition. To inspect both source archives under `Recovered`, extract them into **separate** directories because each contains a folder named `LeanEndpoint`.
