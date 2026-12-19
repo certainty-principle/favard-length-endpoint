@@ -1,0 +1,11 @@
+name = "FavardEndpoint"
+version = "0.1.0"
+defaultTargets = ["Endpoint"]
+
+[[require]]
+name = "FavardLength"
+git = "https://github.com/CoolRmal/FavardLength.git"
+rev = "66d2857d03e02e8b2f1488791787ba4352baa332"
+
+[[lean_lib]]
+name = "Endpoint"

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Use the project-local toolchain on the original Mac, or a standard Elan setup.
+set -eu
+cd "$(dirname "$0")"
+if [ -x .tools/elan/bin/lake ]; then
+  export ELAN_HOME="$PWD/.tools/elan"
+  export PATH="$ELAN_HOME/bin:$PATH"
+fi
+exec lake build

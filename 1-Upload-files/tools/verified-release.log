@@ -1,0 +1,38 @@
+Four-corner Favard length, 2026-12-13
+Lean 4.35.0-rc2 on macOS, arm64
+
+Modular source
+Direct compilation of changed sources and root with earlier compiled dependencies.
+Full kernel replay of 243 project modules completed.
+An additional clean Lake rebuild of the modular source was paused after 160 of 243 project modules to free memory for the export checks. It is a partial repeat, excluded from the completed checks above.
+
+Compact source
+Fresh Lake compilation of the endpoint source with warnings treated as errors.
+Kernel replay completed.
+The external dependencies were available locally at the pinned revisions.
+
+Both source editions
+The 255 axiom checks in Endpoint.lean and the eight in LogN.lean passed.
+Each proof export contains the same 17 selected theorems. Each export was accepted separately by Nanoda and leanchecker.
+Both exports declare only Classical.choice, Quot.sound and propext as axioms.
+
+Check of stated types
+CompareTypes.lean printed the 17 selected theorem types with fully qualified identifiers, explicit arguments and universes visible. It disabled notation.
+The two printed reports are byte-for-byte identical. This comparison covers the printed statements. The proof terms were checked separately.
+Report bytes 28377
+SHA-256  b9a2ca567895393eaea6e95605777e5e6d9e0170c0dd70a3a06e30c309a587c5  modular
+SHA-256  b9a2ca567895393eaea6e95605777e5e6d9e0170c0dd70a3a06e30c309a587c5  compact
+
+After ./check in the compact project, the two commands below reproduced the same report.
+To compare editions, run these commands in each project root after building.
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/LogN.olean LogN.lean
+lake env lean .tools/CompareTypes.lean
+
+Independent replay from LeanEndpoint-proof-export.zip
+The following digest refers to endpoint.ndjson extracted from the archived modular export.
+SHA-256 ad96036d36582d8de8eee46f00fe1daa16f37d214d77aed3755f4147d980ce17
+Checking leanchecker --from-export endpoint.ndjson
+Lean default kernel accepts the solution
+leanchecker accepted the archived proof
+Checking nanoda_bin nanoda.json
+nanoda_bin accepted the archived proof

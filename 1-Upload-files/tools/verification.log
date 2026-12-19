@@ -1,0 +1,28 @@
+Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Checking
+  Favard.Endpoint.four_corner_log26
+  Favard.Endpoint.manuscript_log26
+  Favard.Endpoint.favard_log26
+  Favard.Endpoint.manuscript_log2589
+  Favard.Endpoint.favard_log2589
+  Favard.Endpoint.manuscript_epsilon
+  Favard.Endpoint.favard_epsilon
+  Favard.Endpoint.directional_tail_real
+  Favard.Endpoint.projection_integrable
+  Favard.Endpoint.stage_projection_compact
+  Favard.Endpoint.stage_projection_finite
+  Favard.Endpoint.stage_projection_lower
+  Favard.Endpoint.stage_angular
+  Favard.Endpoint.manuscriptFavard_pos
+  FourCorner.log26
+  FourCorner.little_o
+  FourCorner.ratio_tends_to_zero
+Compiling LogN.lean
+Export SHA-256 ad96036d36582d8de8eee46f00fe1daa16f37d214d77aed3755f4147d980ce17
+Exported theorem declarations including dependencies 48389
+Axiom declarations Classical.choice, Quot.sound, propext
+Running nanoda_bin
+nanoda_bin accepted the export
+Running leanchecker
+Lean default kernel accepts the solution
+leanchecker accepted the export

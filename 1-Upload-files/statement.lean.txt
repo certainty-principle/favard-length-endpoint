@@ -1,0 +1,26 @@
+open Set MeasureTheory Real
+
+namespace Favard.Endpoint
+
+/-- The manuscript statement using only its closed-interval recursion and
+the integral of the lengths of the actual orthogonal projection images.
+The same constant works for every sequence satisfying the recurrence. -/
+theorem four_corner_log26 :
+    ∃ C : ℝ, 0 < C ∧ ∀ A : ℕ → Set ℝ, A 0 = Icc 0 (1/3) →
+      (∀ r : ℕ, A (r+1) = (fun x => x/4) '' A r ∪ (fun x => (x+1)/4) '' A r) →
+      ∀ n : ℕ, 1 ≤ n →
+        (∫ θ in (0:ℝ)..π, volume.real
+          ((fun p : ℝ × ℝ => p.1 * cos θ + p.2 * sin θ) '' (A n ×ˢ A n))) / π ≤
+          C * (Real.log ((n:ℝ)+2))^26 / n := by
+  obtain ⟨C,hC,h⟩ := manuscript_log26
+  refine ⟨C,hC,?_⟩
+  intro A h₀ hrec n hn
+  have he : ∀ r, A r = coordinate r := by
+    intro r
+    induction r with
+    | zero => exact h₀
+    | succ r ih => rw [hrec,ih,coordinate]
+  rw [he n,← manuscriptSet_eq]
+  exact h n hn
+
+end Favard.Endpoint

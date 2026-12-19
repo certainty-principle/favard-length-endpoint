@@ -1,0 +1,25 @@
+Unshifted logarithm, normalized limit and projection checks, 2026-12-13
+Lean 4.35.0-rc2 on macOS, arm64
+
+The same source was checked separately against both versions of Endpoint.
+All eight guarded axiom lists contained only propext, Classical.choice and Quot.sound.
+FourCorner.log26
+FourCorner.little_o
+FourCorner.ratio_tends_to_zero
+Favard.Endpoint.stage_projection_compact
+Favard.Endpoint.stage_projection_finite
+Favard.Endpoint.stage_projection_lower
+Favard.Endpoint.stage_angular
+Favard.Endpoint.manuscriptFavard_pos
+
+SHA-256  53195aeec45ac0b50ac103d88404c7499137f72edd0ecedbcbd5ececf95811aa  LogN.lean
+
+Modular Endpoint, with the directly compiled objects on the search path
+lean -DwarningAsError=true -o LogN.olean LogN.lean
+Exit code 0, no diagnostics
+SHA-256  206990fde58974e79fb166a5b48f5e529e68dd1a91a4921b30c96ab75f25500d  LogN.olean
+
+Compact Endpoint, after the fresh Lake build
+lake env lean -DwarningAsError=true -o LogN.olean LogN.lean
+Exit code 0, no diagnostics
+SHA-256  f0a32bdf94c9e3f9f65ee6d1a85f677fe963926d5ea064b0ffa673304a71e3f9  LogN.olean

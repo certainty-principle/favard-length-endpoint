@@ -1,0 +1,20 @@
+Single-file verification, 2026-12-13
+Lean 4.35.0-rc2 on macOS, arm64
+This build used no prior Endpoint objects. It used the externally compiled dependencies at their pinned revisions.
+The source matches the result of running python3 .tools/Bundle.py FourCorner.lean in the modular project.
+The 255 axiom checks in the source all passed.
+
+SHA-256  61b1f4770c9147ab1e3d72d8806e239a8fd938c0c89d6e1f1b19c95aadb7a176  Endpoint.lean
+SHA-256  4d980c11e4cb495fa6593b3c27c4433c5240ea0ce91ff6f94be3fad05d30ad7e  Endpoint.olean
+
+LEAN_NUM_THREADS=1 lake --no-cache --wfail build
+✔ [3208/3209] Built Endpoint (473s)
+Build completed successfully (3209 jobs).
+
+lake --no-cache --no-build build
+All targets up-to-date (3209 jobs).
+
+lake env lean --run .tools/ReplayEndpoint.lean
+1 project modules; loading 44 direct external imports
+replaying Endpoint
+All project modules replayed successfully.
